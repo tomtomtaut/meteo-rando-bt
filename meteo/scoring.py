@@ -206,9 +206,48 @@ def _river_rain(spot: dict, m: Merged, ti: int) -> float:
     return rain_stats(m, ti, spot["_all"], RIVER_PCTL)[0]
 
 
+def _brut(spot: dict, m: Merged, e: dict, ti: int, amont: float | None) -> dict:
+    """Données de l'heure, adaptées au type d'activité (arrondies)."""
+    r_ = lambda x, n=0: None if x is None or (isinstance(x, float) and math.isnan(x)) else round(x, n)  # noqa: E731
+    out = {"pluie": r_(e["rain"], 1), "proba": None if e.get("prob") is None else round(100 * e["prob"]),
+           "rafales": r_(e.get("gust")), "vent": r_(e.get("ws")), "src": m.source[ti]}
+    if spot["type"] == "mer":
+        out.update({"creux": r_(e.get("hs"), 1), "houle": r_(e.get("sw"), 1), "periode": r_(e.get("per")),
+                    "dir": r_(e.get("dir"))})
+    else:
+        out.update({"t2m": r_(e.get("t2m")), "nuages_bas": r_(e.get("lcc")), "cape": r_(e.get("cape")),
+                    "orage": bool(e.get("storm"))})
+        if spot.get("_high"):
+            names = spot.get("_names", {})
+            out["points_hauts"] = [{"nom": names.get(i, "sommet"),
+                                    "etat": (m.summit_state.get((i, m.times[ti])) or (None,))[0]}
+                                   for i in spot.get("_obj_high", [])]
+        if amont is not None:
+            out["amont"] = r_(amont, 1)
+    return out
+
+
+def _day_hours(spot: dict, m: Merged, day: date) -> list[dict]:
+    """Toutes les heures de jour (FIRST_START → LAST_END), note et chiffres, pour la bande de la fiche."""
+    river = spot["type"] == "riviere" or spot.get("riviere_partielle")
+    out = []
+    for h in range(FIRST_START, LAST_END):
+        t = datetime(day.year, day.month, day.day, h, tzinfo=TZ).astimezone(timezone.utc)
+        ti = m.index.get(t)
+        if ti is None:
+            continue
+        sc, e = hour_eval(spot, m, ti)
+        if sc is None:
+            continue
+        amont = _river_rain(spot, m, rain_index(m, ti)) if river else None
+        b = {k: v for k, v in _brut(spot, m, e, ti, amont).items() if v not in (None, False, 0)}  # allège le fichier
+        out.append({"h": h, "score": round(sc), "pens": e.get("pens", {}), "brut": b})
+    return out
+
+
 def evaluate_day(spot: dict, m: Merged, day: date, not_before: datetime | None = None) -> dict:
     dur = max(2, min(9, math.ceil(spot["duree_h"])))
-    best = None
+    best, departs = None, []
     for start in range(FIRST_START, LAST_END - dur + 1):
         t0 = datetime(day.year, day.month, day.day, start, tzinfo=TZ).astimezone(timezone.utc)
         if not_before is not None and t0 < not_before:
@@ -292,29 +331,7 @@ def evaluate_day(spot: dict, m: Merged, day: date, not_before: datetime | None =
         for e in evals:
             for k, v in (e[1].get("pens") or {}).items():
                 pens_mean[k] = pens_mean.get(k, 0) + v / dur
-        def brut(k, e, ti):
-            """Données de l'heure, adaptées au type d'activité (arrondies)."""
-            r_ = lambda x, n=0: None if x is None or (isinstance(x, float) and math.isnan(x)) else round(x, n)  # noqa: E731
-            out = {"pluie": r_(e["rain"], 1), "proba": None if e.get("prob") is None else round(100 * e["prob"]),
-                   "rafales": r_(e.get("gust")), "vent": r_(e.get("ws")), "src": m.source[ti]}
-            if spot["type"] == "mer":
-                out.update({"creux": r_(e.get("hs"), 1), "houle": r_(e.get("sw"), 1), "periode": r_(e.get("per")),
-                            "dir": r_(e.get("dir"))})
-            else:
-                out.update({"t2m": r_(e.get("t2m")), "nuages_bas": r_(e.get("lcc")), "cape": r_(e.get("cape")),
-                            "orage": bool(e.get("storm"))})
-                if spot.get("_high"):
-                    names = spot.get("_names", {})
-                    out["points_hauts"] = [{"nom": names.get(i, "sommet"),
-                                            "etat": (m.summit_state.get((i, m.times[ti])) or (None,))[0]}
-                                           for i in spot.get("_obj_high", [])]
-                if up_win is not None:
-                    out["amont"] = r_(up_win[k], 1)
-            return out
-
         detail = {
-            "heures": [{"h": start + k, "score": round(sc), "pens": e[1].get("pens", {}), "brut": brut(k, e[1], ti)}
-                       for k, (sc, e, ti) in enumerate(zip(scores, evals, tis))],
             "moyenne": round(mean_s), "pire_h": start + k_worst, "pire": round(min_s),
             "pens_moy": {PEN_LABELS[k]: round(v, 1) for k, v in sorted(pens_mean.items(), key=lambda x: -x[1])},
             "pens_pire": {PEN_LABELS[k]: v for k, v in (evals[k_worst][1].get("pens") or {}).items()},
@@ -354,11 +371,15 @@ def evaluate_day(spot: dict, m: Merged, day: date, not_before: datetime | None =
             "detail": detail,
             "mesures": mesures,
         }
+        departs.append({"h": start, "s": cand["score"], "r": reasons[:2], **({"nogo": True} if nogo else {})})
         if best is None or cand["score"] > best["score"]:
             best = cand
     if best is None:
         return {"score": None, "nogo": False, "reasons": ["Pas de données"], "source": "—"}
     best["label"] = label(best)
+    best["departs"] = departs   # « si je pars à… » : chaque heure de départ possible, note du créneau entier
+    best["dur"] = dur
+    best["detail"]["jour"] = _day_hours(spot, m, day)
     return best
 
 

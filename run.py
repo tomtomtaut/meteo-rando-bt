@@ -333,7 +333,7 @@ def main():
             "zones": {z: {"top": [s_["id"] for s_, _ in zz["top"]], "situation": zz["situation"], "avis": zz["avis"]}
                       for z, zz in d["zones"].items()},
             "scores": {s["id"]: {k: r.get(k) for k in ("score", "label", "start", "end", "source", "reasons", "passe",
-                                                         "detail", "mesures", "lecture")}
+                                                         "detail", "mesures", "lecture", "departs", "dur")}
                        for s, r in d["all"]},
             "sommets": {x["nom"]: {"alt": x["alt"], "zone": x["zone"], "etats": {h["h"]: h["state"] for h in x["hours"]},
                                    "details": {h["h"]: h["det"] for h in x["hours"]},

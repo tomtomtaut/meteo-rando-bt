@@ -129,6 +129,8 @@ ul.l { margin:6px 0; padding-left:1.1em; font-size:.86rem; } ul.l li { margin:.3
 .strip span { flex:1; height:22px; border-radius:4px; color:#fff; font-size:.62rem; font-weight:600; display:flex; align-items:center;
   justify-content:center; cursor:pointer; text-shadow:0 0 2px rgba(0,0,0,.45); }
 .strip span.sel { outline:2px solid var(--fg); } .strip span.faded { opacity:.45; }
+.strip span.in { box-shadow:inset 0 -5px 0 rgba(0,0,0,.55); }
+table.hh tr.inw td { background:rgba(128,128,128,.14); }
 .why { font-size:.82rem; background:rgba(128,128,128,.08); border-radius:10px; padding:6px 10px; margin-top:6px; }
 .why ul { margin:4px 0; padding-left:1.1em; }
 /* Tableau heure par heure */
@@ -385,8 +387,24 @@ function vActivites() {
 }
 
 /* ---------- Fiche d'une activité ---------- */
+const nowGP = () => new Date(new Date().toLocaleString("en-US", {timeZone: "America/Guadeloupe"})).getHours();
+const win = r => { const st = parseInt(r.start); return [st, r.dur || (parseInt(r.end) - st)]; };
+function hourInfo(sp, x) {
+  const b = x.brut || {}, L = [`pluie ${n(b.pluie, 1)} mm/h${b.proba ? ` (risque ${b.proba} %)` : ""}`];
+  if (["mer", "surf", "kite"].includes(sp.cat)) {
+    if (sp.cat === "surf") L.push(`houle ${n(b.houle, 1)} m · ${n(b.periode)} s · de ${dirName(b.dir)}`); else L.push(`creux ${n(b.creux, 1)} m`);
+    L.push(`vent ${n(b.vent)} km/h (${b.vent === null || b.vent === undefined ? "—" : Math.round(b.vent / 1.852)} nœuds)`);
+  }
+  if (b.amont !== undefined && b.amont !== null) L.push(`amont ${n(b.amont, 1)} mm/h`);
+  L.push(`rafales ${n(b.rafales)} km/h`);
+  if (b.t2m !== undefined && b.t2m !== null) L.push(`${n(b.t2m)} °C`);
+  if (b.orage) L.push("orage possible");
+  const E = D.etats || {};
+  (b.points_hauts || []).forEach(p => L.push(p.nom.split(" (")[0] + " : " + ((E[p.etat || "none"] || ["—"])[0]).toLowerCase()));
+  return L;
+}
 function hoursTable(sp, r) {
-  const hs = ((r.detail || {}).heures || []).filter(x => x.brut);
+  const d = r.detail || {}, hs = (d.jour || d.heures || []).filter(x => x.brut), [st, du] = win(r);
   if (!hs.length) return "";
   const pl = b => n(b.pluie, 1) + (b.proba ? ` (${b.proba} %)` : "");
   const C = {
@@ -401,9 +419,9 @@ function hoursTable(sp, r) {
   let c = C[sp.cat] || C.rando;
   if (sp.cat === "sommet") c = C.rando.concat([["Points hauts", b => (b.points_hauts || []).map(p => p.nom.split(" (")[0] + " : " + ((E[p.etat || "none"] || ["—"])[0]).toLowerCase()).join(", ") || "—", "sommet"]]);
   let t = `<div class="tw"><table class="hh"><tr><th>h</th><th>Note</th>` + c.map(([l, , a]) => `<th>${l}${Q(a)}</th>`).join("") + `<th>Retiré</th><th>Modèle</th></tr>`;
-  hs.forEach(x => { t += `<tr><td>${x.h}h</td><td><b>${x.score}</b></td>` + c.map(([, f]) => `<td>${esc(f(x.brut))}</td>`).join("") +
+  hs.forEach(x => { t += `<tr class="${x.h >= st && x.h < st + du ? "inw" : ""}"><td>${x.h}h</td><td><b>${x.score}</b></td>` + c.map(([, f]) => `<td>${esc(f(x.brut))}</td>`).join("") +
     `<td>${esc(Object.entries(x.pens).map(([k, v]) => (D.pen_labels[k] || k) + " −" + v).join(", ") || "—")}</td><td class="muted">${x.brut.src === "AROME" ? "AROME" : "ECMWF"}</td></tr>`; });
-  t += `</table></div><p class="xs muted">Vent et rafales en km/h.</p>`;
+  t += `</table></div><p class="xs muted">Vent et rafales en km/h. Lignes grisées : le créneau conseillé (${r.start} → ${r.end}).</p>`;
   if (sp.cat === "surf" && sp.houle) t += `<p class="small muted">Houle qui convient à ce spot : de ${dirName(sp.houle[0])} à ${dirName(sp.houle[1])}.</p>`;
   return t;
 }
@@ -415,7 +433,14 @@ function fiche(id) {
   if ((r.reasons || []).length) h += `<p class="small">${esc(r.reasons.join(" · "))}</p>`;
   if (sp.acces) h += `<p class="warn">⚠ ${esc(sp.acces)}</p>`;
   if (sp.conseil) h += `<p class="small muted">${esc(sp.conseil)}</p>`;
-  if (d && d.heures) h += `<div class="strip">` + d.heures.map(x => `<span style="background:${color(x.score)}">${x.h}</span>`).join("") + `</div><div class="xs muted">Note heure par heure sur le créneau.</div>`;
+  const [st, du] = win(r), past = isToday() ? nowGP() : -1;
+  if ((r.departs || []).length > 1) h += `<p class="small" style="margin:10px 0 0"><b>Si je pars à…</b> <span class="xs muted">sortie de ${du} h, touche une heure</span></p><div class="strip">` +
+    r.departs.map(x => `<span data-dep="${esc(id)}|${x.h}" class="${x.h === st ? "sel" : ""} ${x.h < past ? "faded" : ""}" style="background:${color(x.nogo ? 0 : x.s)}" title="${x.h}h → ${x.h + du}h · ${x.nogo ? "déconseillé" : x.s}${x.r.length ? " · " + esc(x.r.join(" · ")) : ""}">${x.h}h</span>`).join("") +
+    `</div><div id="dep-info" class="why" hidden></div>`;
+  const J = (d && (d.jour || d.heures)) || [];
+  if (J.length) h += `<p class="small" style="margin:10px 0 0"><b>Heure par heure</b> <span class="xs muted">souligné : le créneau ${r.departs && r.departs.length > 1 ? "choisi" : "conseillé"}</span></p><div class="strip">` +
+    J.map(x => `<span data-hr="${esc(id)}|${x.h}" class="${x.h >= st && x.h < st + du ? "in" : ""} ${x.h < past ? "faded" : ""}" style="background:${color(x.score)}" title="${x.h}h · ${x.score} · ${esc(hourInfo(sp, x).join(" · "))}">${x.h}</span>`).join("") +
+    `</div><div id="hr-info" class="why" hidden></div>`;
   if ((r.lecture || []).length) h += `<p class="small" style="margin-bottom:0"><b>Les chiffres et ce qu'ils veulent dire</b></p><ul class="l">` +
     r.lecture.map(x => typeof x === "string" ? `<li>${esc(x)}</li>` : `<li>${esc(x.t)}${Q(x.aide)}</li>`).join("") + `</ul>`;
   // Les autres jours, d'un coup d'œil
@@ -513,12 +538,29 @@ function render() {
   } else v.innerHTML = vPoint();
 }
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-tog],[data-id],[data-go],[data-cat],[data-ile],[data-cmp],[data-why],[data-cam],[data-fday],[data-zone]");
+  const el = e.target.closest("[data-tog],[data-id],[data-go],[data-cat],[data-ile],[data-cmp],[data-why],[data-cam],[data-fday],[data-zone],[data-dep],[data-hr]");
   if (!el || e.target.closest("a.q")) { if (e.target.closest("a.q")) closeSheet(); return; }
   if (el.dataset.tog) { const x = document.getElementById(el.dataset.tog); if (x) { x.hidden = !x.hidden;
       if (el.classList.contains("more") && el.dataset.tog === "avis-more") el.textContent = x.hidden ? "Lire l'analyse" : "Masquer l'analyse"; } return; }
   if (el.dataset.zone) { S.zone = el.dataset.zone; save(); if (map) map.setView(ZC[S.zone].slice(0, 2), ZC[S.zone][2]); render(); return; }
   if (el.dataset.id) return fiche(el.dataset.id);
+  if (el.dataset.dep) { const [sid, hh] = el.dataset.dep.split("|"), r = sc(sid), [st, du] = win(r), x = (r.departs || []).find(o => o.h === +hh);
+    if (!x) return;
+    el.parentElement.querySelectorAll("span").forEach(s => s.classList.toggle("sel", s === el));
+    const box = document.getElementById("dep-info"); box.hidden = false;
+    box.innerHTML = `<b>Départ ${x.h}h → retour ${x.h + du}h : ${x.nogo ? "déconseillé" : label(x.s) + " (" + x.s + ")"}</b>` +
+      (x.r.length ? `<div>${esc(x.r.join(" · "))}</div>` : "") +
+      `<div class="xs muted">${x.h === st ? "C'est le créneau conseillé." : `Créneau conseillé : ${r.start} → ${r.end} (${r.score}).`}</div>`;
+    document.querySelectorAll("[data-hr]").forEach(s => { const k = +s.dataset.hr.split("|")[1]; s.classList.toggle("in", k >= x.h && k < x.h + du); });
+    return; }
+  if (el.dataset.hr) { const [sid, hh] = el.dataset.hr.split("|"), r = sc(sid), d = r.detail || {}, x = (d.jour || d.heures || []).find(o => o.h === +hh);
+    if (!x) return;
+    el.parentElement.querySelectorAll("span").forEach(s => s.classList.toggle("sel", s === el));
+    const box = document.getElementById("hr-info"); box.hidden = false;
+    const pen = Object.entries(x.pens || {}).map(([k, v]) => (D.pen_labels[k] || k) + " −" + v).join(", ");
+    box.innerHTML = `<b>${x.h}h : ${label(x.score)} (${x.score})</b><div>${esc(hourInfo(SP[sid], x).join(" · "))}</div>` +
+      `<div class="xs muted">Note = 100${pen ? " − " + esc(pen) : ""}${x.brut && x.brut.src ? " · " + (x.brut.src === "AROME" ? "AROME" : "ECMWF") : ""}</div>`;
+    return; }
   if (el.dataset.go) { location.hash = el.dataset.go; return; }
   if (el.dataset.cat) { S.cat = el.dataset.cat; save(); if (tab() === "carte") drawMap(); else render(); return; }
   if (el.dataset.ile) { S.ile = el.dataset.ile; save(); render(); return; }
