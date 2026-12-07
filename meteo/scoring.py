@@ -6,6 +6,7 @@ Tous les seuils sont regroupés en haut du fichier pour être ajustés après qu
 from __future__ import annotations
 
 import math
+import warnings
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 
@@ -24,13 +25,16 @@ CAPE_UNSTABLE = 2000     # J/kg. Sous les tropiques 1 000-1 500 est courant sans
                          # l'instabilité que si elle est forte ET qu'une averse est prévue autour.
 RAIN_WET = 0.5           # mm/h : seuil d'« averse » pour les probabilités
 RAIN_PCTL = 70           # percentile des scénarios (voisinage x runs) retenu pour la pluie au point
-RIVER_PCTL = 90          # plus prudent pour les crues : 90e percentile en amont
+RIVER_PCTL = 90          # crue éclair : 90e percentile des scénarios (les 10 % les plus pluvieux)
+RIVER_STATE_PCTL = 50    # eaux hautes : scénario médian (l'état probable de la rivière)
 HOT = 31                 # °C, pour le littoral
-RIVER_NOGO_24H = 25      # mm tombés en amont sur les 24 h avant le départ
-RIVER_BAD_24H = 10
-RIVER_MEH_24H = 4
-RIVER_NOGO_RATE = 4      # mm/h en amont pendant la sortie
-RIVER_NOGO_WINDOW = 6    # mm cumulés en amont pendant la sortie
+# Rivières (valeurs de départ de l'outil, à caler sur les stations de la DEAL) — pluie moyenne sur le bassin
+RIVER_FLASH_1H = 8       # mm en 1 h sur le bassin, de 3 h avant le départ à la fin : crue éclair → Non
+RIVER_FLASH_3H = 15      # mm en 3 h, même période
+RIVER_FLASH_BEFORE = 3   # heures avant le départ prises en compte
+RIVER_SHOWER_1H = 4      # mm en 1 h pendant la sortie : −25
+RIVER_HIGH_24H = [(20, 15), (40, 35)]  # mm sur 24 h avant le départ (scénario médian) → pénalité
+RIVER_NOGO_24H = 80      # mm sur 24 h : rivière en crue probable → Non
 FIRST_START, LAST_END = 6, 18  # heures locales
 NIVEAU_BONUS = {"Hors sentiers": 8, "Intermédiaire": 4, "Touristique": 0}  # pour classer le « top du top »
 
@@ -73,7 +77,7 @@ def merge(arome: dict | None, ecmwf: dict | None, n_points: int,
     idx = {t: i for i, t in enumerate(times)}
     T = len(times)
     data, source = {}, ["ECMWF" if ecmwf else "—"] * T
-    for var in ("precip", "lcc", "mcc", "rh", "rh850", "rh700", "ws925", "ws10", "gust", "t2m", "cape", "sp"):
+    for var in ("precip", "lcc", "mcc", "rh", "rh850", "rh700", "ws925", "ws10", "gust", "t2m", "cape", "sp", "wd10"):
         arr = np.full((T, n_points), np.nan)
         if ecmwf and var in ecmwf:
             for i, t in enumerate(ecmwf["times"]):
@@ -152,7 +156,8 @@ def rain_index(m: Merged, ti: int) -> int:
 PEN_LABELS = {
     "p": "pluie", "o": "orage possible", "n": "nuage sur le parcours", "r": "rafales", "c": "chaleur",
     "v": "vent", "m": "état de la mer", "h": "taille de la houle", "t": "période de la houle",
-    "d": "orientation de la houle", "k": "rafales irrégulières", "a": "pluie en amont (24 h)",
+    "d": "orientation de la houle", "k": "vent irrégulier", "a": "pluie en amont (24 h)",
+    "w": "direction du vent", "g": "grains",
 }
 
 
@@ -202,8 +207,89 @@ def hour_eval(spot: dict, m: Merged, ti: int) -> tuple[float | None, dict]:
                    "cape": cape, "t2m": t2m, "lcc": lcc, "ws": ws, "pens": pens}
 
 
-def _river_rain(spot: dict, m: Merged, ti: int) -> float:
-    return rain_stats(m, ti, spot["_all"], RIVER_PCTL)[0]
+_BASIN: dict = {}
+
+
+def basin(m: Merged, spot: dict) -> np.ndarray:
+    """Pluie horaire moyenne sur le bassin (points objectif + amont), scénario par scénario : (T, M).
+
+    Même indexation que la pluie (cumul de l'heure écoulée). Un scénario = une maille voisine d'un run AROME
+    (même décalage pour tous les points) ou un membre de l'ensemble ECMWF."""
+    cols = spot["_all"]
+    pe = m.data.get("precip_ens")
+    if len(cols) == 1 and pe is not None:
+        return pe[:, cols[0], :]          # une seule case : pas de moyenne, pas de copie
+    key = (id(m), spot["id"])
+    if key not in _BASIN:
+        with np.errstate(all="ignore"), warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            if pe is None:
+                b = np.nanmean(m.data["precip"][:, cols], axis=1)[:, None]
+            else:
+                b = np.nanmean(pe[:, cols, :], axis=1)
+        _BASIN[key] = b
+    return _BASIN[key]
+
+
+def _scen(row: np.ndarray) -> np.ndarray:
+    return row[~np.isnan(row)]
+
+
+def basin_totals(b: np.ndarray, idxs: list[int]) -> np.ndarray:
+    """Cumul sur plusieurs heures, scénario par scénario (puis on prend un percentile des cumuls).
+
+    Quand la période mêle AROME (18 scénarios) et l'ensemble ECMWF (51), les scénarios sont appariés
+    dans l'ordre, en bouclant sur le plus petit jeu."""
+    rows = [_scen(b[i]) for i in idxs if 0 <= i < len(b)]
+    rows = [r for r in rows if len(r)]
+    if not rows:
+        return np.zeros(1)
+    k = max(len(r) for r in rows)
+    tot = np.zeros(k)
+    for r in rows:
+        tot += r[np.arange(k) % len(r)]
+    return tot
+
+
+def basin_hour(b: np.ndarray, i: int, q: float = RIVER_PCTL) -> float:
+    v = _scen(b[i]) if 0 <= i < len(b) else np.array([])
+    return float(np.percentile(v, q)) if len(v) else 0.0
+
+
+def river_signals(spot: dict, m: Merged, t0: datetime, dur: int) -> dict | None:
+    """Les deux dangers d'une sortie en rivière, sur la pluie moyenne du bassin :
+    - crue éclair : pluie intense de RIVER_FLASH_BEFORE h avant le départ jusqu'à la fin (90e percentile) ;
+    - eaux hautes : cumul des 24 h avant le départ (scénario médian)."""
+    b = basin(m, spot)
+    hours = [t0 + timedelta(hours=k) for k in range(-RIVER_FLASH_BEFORE, dur)]
+    rid = [(h, rain_index(m, m.index[h])) for h in hours if h in m.index]
+    if not rid:
+        return None
+    h1 = [(basin_hour(b, i), h) for h, i in rid]
+    h1max, h1t = max(h1, key=lambda x: x[0])
+    h3max, h3t = 0.0, rid[0][0]
+    for j in range(max(1, len(rid) - 2)):
+        part = rid[j:j + 3]
+        v = float(np.percentile(basin_totals(b, [i for _, i in part]), RIVER_PCTL))
+        if v > h3max:
+            h3max, h3t = v, part[0][0]
+    before = [m.index.get(t0 - timedelta(hours=k)) for k in range(0, 24)]   # pluie de t0−24 h à t0
+    p24 = float(np.percentile(basin_totals(b, [i for i in before if i is not None]), RIVER_STATE_PCTL))
+    win = [i for h, i in rid if h >= t0]
+    return {"h1": h1max, "h1_t": h1t, "h3": h3max, "h3_t": h3t, "p24": p24,
+            "win": [basin_hour(b, i) for i in win],
+            "sortie": float(np.percentile(basin_totals(b, win), RIVER_PCTL)) if win else 0.0}
+
+
+def cell_river(m: Merged, i: int, t: datetime) -> dict:
+    """Même règle que les sorties en rivière, pour une case de la carte et un départ à l'heure t (sortie d'1 h)."""
+    rs = river_signals({"id": None, "_all": [i]}, m, t, 1) or {"h1": 0.0, "h3": 0.0, "p24": 0.0, "win": [0.0]}
+    rs["flash"] = rs["h1"] >= RIVER_FLASH_1H or rs["h3"] >= RIVER_FLASH_3H
+    return rs
+
+
+def _hloc(t: datetime) -> str:
+    return f"{t.astimezone(TZ).hour}h"
 
 
 def _brut(spot: dict, m: Merged, e: dict, ti: int, amont: float | None) -> dict:
@@ -213,7 +299,8 @@ def _brut(spot: dict, m: Merged, e: dict, ti: int, amont: float | None) -> dict:
            "rafales": r_(e.get("gust")), "vent": r_(e.get("ws")), "src": m.source[ti]}
     if spot["type"] == "mer":
         out.update({"creux": r_(e.get("hs"), 1), "houle": r_(e.get("sw"), 1), "periode": r_(e.get("per")),
-                    "dir": r_(e.get("dir"))})
+                    "dir": r_(e.get("dir")), "dirv": r_(e.get("wd")), "rel": e.get("rel"),
+                    "proba_grain": None if e.get("prob") is None else round(100 * e["prob"])})
     else:
         out.update({"t2m": r_(e.get("t2m")), "nuages_bas": r_(e.get("lcc")), "cape": r_(e.get("cape")),
                     "orage": bool(e.get("storm"))})
@@ -239,7 +326,7 @@ def _day_hours(spot: dict, m: Merged, day: date) -> list[dict]:
         sc, e = hour_eval(spot, m, ti)
         if sc is None:
             continue
-        amont = _river_rain(spot, m, rain_index(m, ti)) if river else None
+        amont = basin_hour(basin(m, spot), rain_index(m, ti)) if river else None
         b = {k: v for k, v in _brut(spot, m, e, ti, amont).items() if v not in (None, False, 0)}  # allège le fichier
         out.append({"h": h, "score": round(sc), "pens": e.get("pens", {}), "brut": b})
     return out
@@ -267,38 +354,51 @@ def evaluate_day(spot: dict, m: Merged, day: date, not_before: datetime | None =
 
         rain_win = sum(e[1]["rain"] for e in evals)
         if spot["type"] == "riviere" or spot.get("riviere_partielle"):
-            before = [m.index.get(t0 - timedelta(hours=k)) for k in range(0, 24)]  # cumuls de t0-24h à t0
-            p24 = sum(_river_rain(spot, m, ti) for ti in before if ti is not None)
-            up_win = [_river_rain(spot, m, rain_index(m, ti)) for ti in tis]
-            up_sum = sum(up_win)
+            rs = river_signals(spot, m, t0, dur)
+        else:
+            rs = None
+        if rs is not None:
+            p24, up_win, up_sum = rs["p24"], rs["win"], rs["sortie"]
+            flash = rs["h1"] >= RIVER_FLASH_1H or rs["h3"] >= RIVER_FLASH_3H
+            if rs["h1"] >= RIVER_FLASH_1H:
+                flash_txt = f"jusqu'à {rs['h1']:.0f} mm en 1 h sur le bassin vers {_hloc(rs['h1_t'])}"
+            else:
+                flash_txt = f"jusqu'à {rs['h3']:.0f} mm en 3 h sur le bassin à partir de {_hloc(rs['h3_t'])}"
             if spot["type"] == "riviere":
-                if p24 >= RIVER_NOGO_24H:
+                if flash:
                     nogo = True
-                    reasons.append(f"Trop de pluie en amont : {p24:.0f} mm sur 24 h")
-                    ajust.append((f"pluie en amont ≥ {RIVER_NOGO_24H} mm sur 24 h : sortie déconseillée", None))
-                elif max(up_win) >= RIVER_NOGO_RATE or sum(up_win) >= RIVER_NOGO_WINDOW:
+                    reasons.append(f"Crue éclair possible : {flash_txt}")
+                    ajust.append((f"crue éclair possible (≥ {RIVER_FLASH_1H} mm en 1 h ou {RIVER_FLASH_3H} mm en 3 h "
+                                  f"sur le bassin, de {RIVER_FLASH_BEFORE} h avant à la fin)", None))
+                elif p24 >= RIVER_NOGO_24H:
                     nogo = True
-                    reasons.append(f"Pluie en amont pendant la sortie ({sum(up_win):.0f} mm) : risque de montée des eaux")
-                    ajust.append(("pluie en amont pendant la sortie : risque de montée des eaux", None))
+                    reasons.append(f"Rivière en crue probable : {p24:.0f} mm sur le bassin en 24 h")
+                    ajust.append((f"≥ {RIVER_NOGO_24H} mm sur le bassin en 24 h : sortie déconseillée", None))
                 else:
-                    if p24 >= RIVER_BAD_24H:
-                        score -= 35
-                        ajust.append((f"amont {p24:.1f} mm sur 24 h (≥ {RIVER_BAD_24H})".replace(".", ","), -35))
-                    elif p24 >= RIVER_MEH_24H:
-                        score -= 15
-                        ajust.append((f"amont {p24:.1f} mm sur 24 h (≥ {RIVER_MEH_24H})".replace(".", ","), -15))
-                    reasons.append(f"Amont : {p24:.0f} mm sur les 24 h avant")
+                    pen = 0
+                    for lim, v in RIVER_HIGH_24H:
+                        if p24 >= lim:
+                            pen = v
+                    if pen:
+                        score -= pen
+                        ajust.append((f"eaux hautes : {p24:.0f} mm sur le bassin en 24 h (≥ "
+                                      f"{max(l for l, v in RIVER_HIGH_24H if v == pen)} mm)", -pen))
+                    if up_win and max(up_win) >= RIVER_SHOWER_1H:
+                        score -= 25
+                        ajust.append((f"averse sur le bassin pendant la sortie (≥ {RIVER_SHOWER_1H} mm en 1 h)", -25))
+                    reasons.append(f"Bassin : {p24:.0f} mm sur les 24 h avant")
                 if any(e[1]["storm"] for e in evals):
                     score -= 25
                     ajust.append(("orage possible en rivière", -25))
             else:
-                if p24 >= 30:
+                if flash:
                     score -= 30
-                    ajust.append((f"rivières à traverser : {p24:.0f} mm en amont sur 24 h", -30))
-                    reasons.append(f"Rivières à traverser probablement grosses ({p24:.0f} mm en 24 h)")
-                if max(up_win) >= RIVER_NOGO_RATE:
+                    ajust.append(("rivières à traverser : crue éclair possible", -30))
+                    reasons.append(f"Rivières à traverser : crue éclair possible ({flash_txt})")
+                elif p24 >= RIVER_HIGH_24H[-1][0]:
                     score -= 20
-                    ajust.append(("averse forte en amont pendant la sortie", -20))
+                    ajust.append((f"rivières à traverser : {p24:.0f} mm sur le bassin en 24 h", -20))
+                    reasons.append(f"Rivières à traverser probablement grosses ({p24:.0f} mm en 24 h)")
 
         span = f"de {start}h à {start + dur}h"
         if rain_win < 0.3:
@@ -324,6 +424,10 @@ def evaluate_day(spot: dict, m: Merged, day: date, not_before: datetime | None =
         if spot["type"] == "mer":
             from . import mer
             reasons += mer.reasons(spot, [e[1] for e in evals])
+            if spot.get("mer") == "kite" and any((e[1].get("pens") or {}).get("w", 0) >= 100 for e in evals):
+                nogo = True
+                reasons.insert(0, "Vent de terre : il pousse vers le large")
+                ajust.append(("vent de terre pendant la sortie : il éloigne du bord (kite, wing)", None))
 
         score = 0.0 if nogo else max(0.0, min(100.0, score))
         k_worst = int(np.argmin(scores))
@@ -352,11 +456,20 @@ def evaluate_day(spot: dict, m: Merged, day: date, not_before: datetime | None =
             "cape_max": round(mx("cape")),
             "pluie_amont_24h": None if p24 is None else round(p24, 1),
             "pluie_amont_sortie": None if up_sum is None else round(up_sum, 1),
+            "bassin_1h": None if rs is None else round(rs["h1"], 1),
+            "bassin_3h": None if rs is None else round(rs["h3"], 1),
         }
         if spot["type"] == "mer":
             for k, nk in (("hs", "vagues"), ("sw", "houle"), ("per", "periode"), ("dir", "dir_houle")):
                 v = mean(k)
                 mesures[nk] = None if math.isnan(v) else round(v, 1)
+            from . import mer
+            rels = [x.get("rel") for x in e1 if x.get("rel")]
+            wds = [x["wd"] for x in e1 if x.get("wd") is not None and not math.isnan(x["wd"])]
+            mesures["dir_vent"] = round(mer.circ_mean(wds)) if wds else None
+            mesures["vent_spot"] = max(set(rels), key=rels.count) if rels else None
+            gfs = [x["gf"] for x in e1 if x.get("gf") is not None and not math.isnan(x["gf"])]
+            mesures["rafales_rapport"] = round(max(gfs), 2) if gfs else None
         arome_share = sum(m.source[ti] == "AROME" for ti in tis) / dur
         ens_share = sum(m.source[ti] == "ECMWF-ens" for ti in tis) / dur
         cand = {

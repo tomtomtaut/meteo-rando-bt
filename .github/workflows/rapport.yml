@@ -2,11 +2,18 @@ name: Rapport météo rando
 
 on:
   schedule:
-    # 21h40 UTC = 17h40 en Guadeloupe : rapport du soir (demain, après-demain, J+3), en ligne vers 18h
-    - cron: "40 21 * * *"
-    # 9h20 UTC = 5h20 en Guadeloupe : mise à jour du matin (aujourd'hui, demain, après-demain)
-    - cron: "20 9 * * *"
+    # Toutes les heures à :50. Météo-France publie les runs AROME Antilles vers 3h30, 9h30, 15h30 et 21h30
+    # (heure de Guadeloupe) ; garde.py ne lance le calcul que si un nouveau run est en ligne, ou si le
+    # rapport a plus de 12 h. GitHub peut retarder ces créneaux : le délai réel est archivé dans
+    # history/calibration/delais.json.
+    - cron: "50 * * * *"
   workflow_dispatch:
+    inputs:
+      ecmwf:
+        description: "ECMWF : auto (rechargé 2 fois par jour) ou frais (rechargé maintenant)"
+        type: choice
+        options: [auto, frais]
+        default: auto
 
 permissions:
   contents: write
@@ -18,7 +25,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  garde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.garde.outputs.go }}
+    steps:
+      # Seulement garde.py : quelques secondes, rien à installer
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: garde.py
+          sparse-checkout-cone-mode: false
+      - id: garde
+        run: python3 garde.py
+
   build:
+    needs: garde
+    if: needs.garde.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -28,9 +51,21 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python run.py --out site --history history
+      # Copie ECMWF du rapport précédent (ECMWF n'est rechargé que 2 fois par jour : quota Open-Meteo)
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/ecmwf
+          key: ecmwf-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ecmwf-
+      - id: rapport
+        run: python run.py --out site --history history --cache .cache/ecmwf --ecmwf "${{ inputs.ecmwf || 'auto' }}"
         env:
           WINDY_WEBCAMS_KEY: ${{ secrets.WINDY_WEBCAMS_KEY }}
+      - if: steps.rapport.outputs.ecmwf_frais == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/ecmwf
+          key: ecmwf-${{ github.run_id }}-${{ github.run_attempt }}
       # Archive des scores (sert à calibrer, et garde le dépôt actif :
       # GitHub coupe les tâches planifiées d'un dépôt public après 60 jours sans activité)
       - name: Archiver les scores
@@ -38,7 +73,8 @@ jobs:
           git config user.name "rapport-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add history
-          git commit -m "Scores du $(date -u +%F)" || echo "rien à archiver"
+          git commit -m "Rapport du $(date -u +'%F %Hh%M') UTC" || echo "rien à archiver"
+          git pull --rebase -q || git rebase --abort
           git push || echo "push impossible"
       - uses: actions/upload-pages-artifact@v3
         with:

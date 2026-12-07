@@ -146,20 +146,13 @@ def compute(merged, cell_idx: list[int], cell_alts: list[float], days: list[date
         "surf": [{"type": "mer", "mer": "surf", "_obj": [i], "_all": [i]} for i in cell_idx],
         "kite": [{"type": "mer", "mer": "kite", "_obj": [i], "_all": [i]} for i in cell_idx],
     }
-    cache: dict = {}
-
-    def r90(ti, i):
-        if (ti, i) not in cache:
-            cache[(ti, i)] = scoring.rain_stats(merged, ti, [i], scoring.RIVER_PCTL)[0]
-        return cache[(ti, i)]
-
     out = []
     for d in days:
         day = {"date": d.isoformat(), "hours": HOURS, "src": [],
                "score": {k: [] for k in LAYERS},
                "pens": {k: [] for k in LAYERS},
                "raw": {k: [] for k in ("pluie", "proba", "nuages_bas", "nuage_case", "hum_case", "etat",
-                                       "rafales", "pluie24", "vagues", "houle", "periode", "dir_houle", "vent",
+                                       "rafales", "pluie24", "crue1h", "vagues", "houle", "periode", "dir_houle", "vent",
                                        "base_nuages", "haut_nuages")}}
         for h in HOURS:
             t = datetime(d.year, d.month, d.day, h, tzinfo=TZ).astimezone(timezone.utc)
@@ -201,15 +194,17 @@ def compute(merged, cell_idx: list[int], cell_alts: list[float], days: list[date
                     pn[lay].append(None)
                 s_r, e_r = scoring.hour_eval(spots["rando"][n], merged, ti)
                 s_s, e_s = scoring.hour_eval(spots["sommet"][n], merged, ti)
-                # rivière : pluie des 24 h précédentes et de l'heure, sur la case et ses voisines (90e percentile)
-                p24 = sum(r90(merged.index[t - timedelta(hours=k)], i)
-                          for k in range(0, 24) if (t - timedelta(hours=k)) in merged.index)
+                # rivière : même règle que les sorties (crue éclair, eaux hautes), sur la case et ses voisines
+                rv = scoring.cell_river(merged, i, t)
                 pv = dict(e_r.get("pens") or {})
-                if p24 >= scoring.RIVER_NOGO_24H or r90(scoring.rain_index(merged, ti), i) >= scoring.RIVER_NOGO_RATE:
+                if rv["flash"] or rv["p24"] >= scoring.RIVER_NOGO_24H:
                     s_v = 0.0
                     pv["a"] = 100
                 else:
-                    a = 35 if p24 >= scoring.RIVER_BAD_24H else 15 if p24 >= scoring.RIVER_MEH_24H else 0
+                    a = 0
+                    for lim, v in scoring.RIVER_HIGH_24H:
+                        if rv["p24"] >= lim:
+                            a = v
                     s_v = s_r - a - (25 if e_r["storm"] else 0)
                     if a:
                         pv["a"] = a
@@ -233,7 +228,8 @@ def compute(merged, cell_idx: list[int], cell_alts: list[float], days: list[date
                 raw["base_nuages"].append(det.get("base"))
                 raw["haut_nuages"].append(det.get("haut"))
                 raw["rafales"].append(_r(e_r["gust"], 0))
-                raw["pluie24"].append(_r(p24))
+                raw["pluie24"].append(_r(rv["p24"]))
+                raw["crue1h"].append(_r(rv["h1"]))
                 for k in ("vagues", "houle", "periode", "dir_houle"):
                     raw[k].append(None)
                 ws = merged.data["ws10"][ti, i] if "ws10" in merged.data else float("nan")

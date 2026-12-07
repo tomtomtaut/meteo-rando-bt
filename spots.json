@@ -137,7 +137,9 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1212000101",
+   "station_lien": "rivière voisine du même massif"
   },
   {
    "id": "bain-des-amours",
@@ -163,7 +165,11 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1131000101",
+   "station_lien": "rivière voisine",
+   "station2": "1212000101",
+   "station2_lien": "rivière voisine"
   },
   {
    "id": "bassin-bleu",
@@ -189,7 +195,11 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1131000101",
+   "station_lien": "rivière voisine : le Bassin Bleu est sur le Galion",
+   "station2": "1212000101",
+   "station2_lien": "rivière voisine"
   },
   {
    "id": "grande-voute",
@@ -253,7 +263,9 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1120000101",
+   "station_lien": "rivière voisine : le Carbet n'a pas de station"
   },
   {
    "id": "carbet-1re-chute",
@@ -279,7 +291,9 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1120000101",
+   "station_lien": "rivière voisine : le Carbet n'a pas de station"
   },
   {
    "id": "carbet-3e-chute",
@@ -305,7 +319,9 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1120000101",
+   "station_lien": "rivière voisine : le Carbet n'a pas de station"
   },
   {
    "id": "carbet-carmichael",
@@ -332,7 +348,9 @@
      "role": "objectif"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1120000101",
+   "station_lien": "rivière voisine"
   },
   {
    "id": "citerne",
@@ -377,7 +395,9 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1120000101",
+   "station_lien": "rivière voisine"
   },
   {
    "id": "cascade-kong",
@@ -403,7 +423,9 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1120000101",
+   "station_lien": "rivière voisine : la rivière du Pérou n'a pas de station"
   },
   {
    "id": "trou-a-diable",
@@ -429,7 +451,11 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1227000101",
+   "station_lien": "rivière voisine : la Bourceau n'a pas de station",
+   "station2": "1221000101",
+   "station2_lien": "rivière voisine"
   },
   {
    "id": "trois-cretes-beaugendre",
@@ -482,7 +508,9 @@
      "role": "objectif"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1221000101",
+   "station_lien": "même rivière"
   },
   {
    "id": "mamelles",
@@ -645,7 +673,11 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1040000101",
+   "station_lien": "même rivière",
+   "station2": "1025000101",
+   "station2_lien": "rivière voisine"
   },
   {
    "id": "acomat",
@@ -671,7 +703,9 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1232000102",
+   "station_lien": "rivière voisine : Acomat est sur la Grande Plaine"
   },
   {
    "id": "gros-morne-deshaies",
@@ -756,7 +790,11 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1011000101",
+   "station_lien": "rivière voisine",
+   "station2": "1015000101",
+   "station2_lien": "rivière voisine"
   },
   {
    "id": "gras-tambour",
@@ -782,7 +820,11 @@
      "role": "amont"
     }
    ],
-   "ile": "Basse-Terre"
+   "ile": "Basse-Terre",
+   "station": "1011000101",
+   "station_lien": "rivière voisine",
+   "station2": "1015000101",
+   "station2_lien": "rivière voisine"
   },
   {
    "id": "gr-g1",
@@ -1424,7 +1466,8 @@
      "alt": 0,
      "role": "objectif"
     }
-   ]
+   ],
+   "face": 30
   },
   {
    "id": "mer-surf-port-louis",
@@ -1449,7 +1492,8 @@
      "alt": 0,
      "role": "objectif"
     }
-   ]
+   ],
+   "face": 290
   },
   {
    "id": "mer-surf-st-francois",
@@ -1494,7 +1538,8 @@
      "alt": 0,
      "role": "objectif"
     }
-   ]
+   ],
+   "face": 180
   },
   {
    "id": "mer-kite-st-francois",
@@ -1514,7 +1559,8 @@
      "alt": 0,
      "role": "objectif"
     }
-   ]
+   ],
+   "face": 170
   },
   {
    "id": "riv-canoe-moustique",
@@ -1540,7 +1586,11 @@
      "alt": 300,
      "role": "amont"
     }
-   ]
+   ],
+   "station": "1040000101",
+   "station_lien": "même rivière",
+   "station2": "1025000101",
+   "station2_lien": "rivière voisine"
   },
   {
    "id": "mer-surf-anse-bertrand",
@@ -1565,7 +1615,8 @@
    "houle": [
     300,
     50
-   ]
+   ],
+   "face": 300
   },
   {
    "id": "mer-surf-helleux",
@@ -1590,7 +1641,8 @@
    "houle": [
     90,
     200
-   ]
+   ],
+   "face": 160
   },
   {
    "id": "mer-surf-petit-havre",
@@ -1615,7 +1667,8 @@
    "houle": [
     90,
     210
-   ]
+   ],
+   "face": 170
   },
   {
    "id": "mer-surf-bananier",
@@ -1665,7 +1718,8 @@
    "houle": [
     270,
     30
-   ]
+   ],
+   "face": 290
   },
   {
    "id": "mer-surf-cluny",
@@ -1690,7 +1744,8 @@
    "houle": [
     300,
     60
-   ]
+   ],
+   "face": 350
   },
   {
    "id": "mer-kite-sainte-anne",
@@ -1711,7 +1766,8 @@
      "alt": 0,
      "role": "objectif"
     }
-   ]
+   ],
+   "face": 190
   },
   {
    "id": "mer-kite-salines",
@@ -1732,7 +1788,8 @@
      "alt": 0,
      "role": "objectif"
     }
-   ]
+   ],
+   "face": 30
   },
   {
    "id": "mer-kite-moule",
@@ -1753,7 +1810,8 @@
      "alt": 0,
      "role": "objectif"
     }
-   ]
+   ],
+   "face": 45
   },
   {
    "id": "mer-kite-port-louis",
@@ -1774,7 +1832,8 @@
      "alt": 0,
      "role": "objectif"
     }
-   ]
+   ],
+   "face": 290
   },
   {
    "id": "mer-kite-anse-bertrand",
@@ -1795,7 +1854,8 @@
      "alt": 0,
      "role": "objectif"
     }
-   ]
+   ],
+   "face": 300
   },
   {
    "id": "mer-kite-ilet-caret",
@@ -1816,7 +1876,8 @@
      "alt": 0,
      "role": "objectif"
     }
-   ]
+   ],
+   "face": 15
   },
   {
    "id": "mer-snorkel-malendure",

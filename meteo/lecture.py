@@ -70,12 +70,23 @@ def lines(spot: dict, r: dict) -> list[dict]:
         if m.get("proba_max"):
             txt += f" ; risque d'averse {m['proba_max']} % (part des scénarios ≥ 0,5 mm/h, non calibrée)"
         out.append(txt, "pluie")
+    if m.get("bassin_1h") is not None:
+        from .scoring import RIVER_FLASH_1H, RIVER_FLASH_3H, RIVER_FLASH_BEFORE
+        h1, h3 = m["bassin_1h"], m["bassin_3h"] or 0
+        lect = ("crue éclair possible : ne pas s'engager" if h1 >= RIVER_FLASH_1H or h3 >= RIVER_FLASH_3H
+                else "pas de pluie intense prévue sur le bassin")
+        out.append(f"Pluie la plus intense sur le bassin, de {RIVER_FLASH_BEFORE} h avant le départ à la fin : "
+                   f"{_f1(h1)} mm en 1 h, {_f1(h3)} mm en 3 h (10 % des scénarios les plus pluvieux) → {lect} "
+                   f"(seuils de l'outil : {RIVER_FLASH_1H} mm en 1 h, {RIVER_FLASH_3H} mm en 3 h)", "riviere")
     if m.get("pluie_amont_24h") is not None:
+        from .scoring import RIVER_HIGH_24H, RIVER_NOGO_24H
         a = m["pluie_amont_24h"]
-        lect = ("eau basse et claire probable" if a < 4 else "rivière un peu grossie, eau possiblement trouble"
-                if a < 10 else "rivière grosse : prudence, gués difficiles" if a < 25 else
-                "crue possible : ne pas s'engager")
-        out.append(f"Pluie en amont sur 24 h : {_f1(a)} mm → {lect} (seuils de l'outil : 4 / 10 / 25 mm)", "riviere")
+        (l1, _), (l2, _) = RIVER_HIGH_24H
+        lect = ("rivière à son niveau habituel probable" if a < l1 else "rivière grossie, eau possiblement trouble"
+                if a < l2 else "eaux hautes : gués difficiles, prudence" if a < RIVER_NOGO_24H else
+                "rivière en crue probable : ne pas s'engager")
+        out.append(f"Pluie sur le bassin les 24 h avant le départ (scénario médian) : {_f1(a)} mm → {lect} "
+                   f"(seuils de l'outil : {l1} / {l2} / {RIVER_NOGO_24H} mm)", "riviere")
     if m.get("rafales_max"):
         g = m["rafales_max"]
         f, l = beaufort(g)
@@ -91,6 +102,31 @@ def lines(spot: dict, r: dict) -> list[dict]:
                  "calme": "agréable en kayak" if w < 15 else ("kayak fatigant face au vent" if w < 25 else "kayak déconseillé au large"),
                  "surf": "vent faible, vagues propres" if w < 15 else "vent qui hache les vagues" if w > 30 else "vent modéré"}
         out.append(f"Vent moyen : {w} km/h ({kn} nœuds) → force {f} Beaufort, {l} ; {usage.get(spot.get('mer'), '')}", "vent")
+    if m.get("vent_spot") and spot.get("mer") in ("kite", "surf"):
+        from . import mer
+        rel, wd = m["vent_spot"], m.get("dir_vent")
+        card = mer.dir_name(wd) if wd is not None else "?"
+        face = mer.face_of(spot)
+        if spot["mer"] == "kite":
+            lect = {"de terre": "dangereux, il pousse vers le large : Non",
+                    "travers-terre": "il t'éloigne du bord : réservé aux confirmés (−40)",
+                    "de mer": "il te ramène vers la plage, attention aux obstacles au bord (−10)",
+                    "travers": "idéal", "travers-mer": "idéal"}[rel]
+            regle = "écoles : vent de travers ou travers-mer, jamais de terre"
+        else:
+            lect = {"de terre": "vagues propres", "travers-terre": "vagues propres", "travers": "vagues un peu marquées",
+                    "travers-mer": "vagues hachées", "de mer": "vagues hachées"}[rel]
+            regle = "surf : vent de terre ou pas de vent = vagues propres"
+        cote = f", le spot regarde vers {mer.dir_name(face)}" if face is not None else ""
+        out.append(f"Vent par rapport au spot : {rel} (vient {mer.de(card)}{cote}) → {lect} ({regle})", "kite" if spot["mer"] == "kite" else "houle")
+    if spot.get("mer") == "kite" and m.get("rafales_rapport"):
+        from . import mer
+        gf, pr = m["rafales_rapport"], m.get("proba_max") or 0
+        lect = ("grains probables : rafales avant le grain, trou de vent après" if pr >= mer.GRAIN_PROBA_FORT * 100 and gf >= mer.GRAIN_RAFALES
+                else "grains possibles" if pr >= mer.GRAIN_PROBA * 100 else "vent irrégulier" if gf >= mer.IRREG_RAFALES
+                else "vent assez régulier")
+        out.append(f"Rafales jusqu'à {_f1(gf)} fois le vent moyen, averse dans {pr} % des scénarios → {lect} "
+                   f"(seuils de l'outil : ×{_f1(mer.GRAIN_RAFALES)} et {round(mer.GRAIN_PROBA_FORT * 100)} %)", "kite")
     if m.get("vagues") is not None:
         f, l = douglas(m["vagues"])
         out.append(f"Mer : creux {_f1(m['vagues'])} m → mer {l} (Douglas {f})", "mer")

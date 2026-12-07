@@ -25,6 +25,7 @@ VARS = {
     "gust": "wind_gusts_10m",
     "t2m": "temperature_2m",
     "cape": "cape",
+    "wd10": "wind_direction_10m",
 }
 
 
@@ -51,6 +52,12 @@ def _weight(n_points: int, n_vars: int, n_days: int) -> float:
     return n_points * max(1.0, n_vars / 10) * max(1.0, n_days / 14)
 
 
+# Ensemble : Open-Meteo multiplie les variables par le nombre de scénarios (51 pour ECMWF),
+# soit 1 variable × 51 / 10 = 5,1 appels par point.
+ENS_MEMBERS = 51
+USED = [0.0]   # appels pondérés envoyés pendant ce rapport (tous services Open-Meteo)
+
+
 def _throttle(w: float) -> None:
     """Attend, si besoin, que le poids envoyé sur la dernière minute laisse la place à w."""
     while True:
@@ -59,6 +66,7 @@ def _throttle(w: float) -> None:
         used = sum(x for _, x in _sent)
         if not _sent or used + w <= BUDGET_MINUTE:
             _sent.append((now, w))
+            USED[0] += w
             return
         wait = WINDOW_S - (now - _sent[0][0]) + 0.5
         log.info("Open-Meteo : %.0f appels sur la dernière minute, pause de %.0f s", used, wait)
@@ -194,10 +202,7 @@ ENS_API = "https://ensemble-api.open-meteo.com/v1/ensemble"
 ENS_MODELS = ("ecmwf_ifs025", "ecmwf_ifs04")
 
 
-def fetch_ensemble(points: list[tuple[float, float]]) -> dict | None:
-    """Ensemble ECMWF (51 scénarios) : pluie, pour des probabilités au-delà d'AROME.
-
-    Renvoie {"times": [...], "model": str, "precip_ens": array(T, P, M)} ou None."""
+def _ens_chunk(points: list[tuple[float, float]]) -> dict | None:
     params = {
         "latitude": ",".join(f"{la:.4f}" for la, _ in points),
         "longitude": ",".join(f"{lo:.4f}" for _, lo in points),
@@ -207,12 +212,21 @@ def fetch_ensemble(points: list[tuple[float, float]]) -> dict | None:
         "forecast_days": 7,
     }
     for model in ENS_MODELS:
-        try:
-            r = requests.get(ENS_API, params={**params, "models": model}, timeout=90)
-            r.raise_for_status()
-            data = r.json()
-        except (requests.RequestException, ValueError) as e:
-            log.warning("Ensemble Open-Meteo %s indisponible : %s", model, e)
+        data = None
+        for attempt in (1, 2):
+            _throttle(_weight(len(points), ENS_MEMBERS, 8))
+            try:
+                r = requests.get(ENS_API, params={**params, "models": model}, timeout=90)
+                if r.status_code == 429 and attempt == 1:
+                    log.warning("Ensemble Open-Meteo : refus 429, nouvel essai dans %d s", WINDOW_S)
+                    _sent[:] = [(_clock(), BUDGET_MINUTE)]
+                    continue
+                r.raise_for_status()
+                data = r.json()
+            except (requests.RequestException, ValueError) as e:
+                log.warning("Ensemble Open-Meteo %s indisponible : %s", model, e)
+            break
+        if data is None:
             continue
         data = data if isinstance(data, list) else [data]
         hourly0 = data[0].get("hourly", {})
@@ -237,9 +251,34 @@ def fetch_ensemble(points: list[tuple[float, float]]) -> dict | None:
                     if 0 <= i - k < len(times):
                         out[i - k] = arr[i] / 3
             arr = out
-        log.info("Ensemble %s : %d scénarios", model, len(members))
         return {"times": times, "model": model, "precip_ens": arr, "n_members": len(members)}
     return None
+
+
+def fetch_ensemble(points: list[tuple[float, float]]) -> dict | None:
+    """Ensemble ECMWF (51 scénarios) : pluie, pour des probabilités au-delà d'AROME.
+
+    Par paquets de 100 points, au rythme permis par Open-Meteo ; un paquet refusé laisse ses points
+    sans scénarios (ils retombent sur ECMWF seul). Renvoie {"times", "model", "precip_ens": (T, P, M)} ou None."""
+    parts = [(i, _ens_chunk(points[i:i + CHUNK])) for i in range(0, len(points), CHUNK)]
+    ok = [(i, p) for i, p in parts if p is not None]
+    if not ok:
+        return None
+    ref = max(ok, key=lambda x: x[1]["n_members"])[1]
+    times, m = ref["times"], ref["n_members"]
+    arr = np.full((len(times), len(points), m), np.nan)
+    idx = {t: k for k, t in enumerate(times)}
+    for i, p in ok:
+        n_pts, n_m = p["precip_ens"].shape[1], min(m, p["precip_ens"].shape[2])
+        for k, t in enumerate(p["times"]):
+            if t in idx:
+                arr[idx[t], i:i + n_pts, :n_m] = p["precip_ens"][k, :, :n_m]
+    missing = sum(min(CHUNK, len(points) - i) for i, p in parts if p is None)
+    if missing:
+        log.warning("Ensemble : %d points sur %d sans scénarios (paquets refusés)", missing, len(points))
+    models = "+".join(dict.fromkeys(p["model"] for _, p in ok))
+    log.info("Ensemble %s : %d scénarios, %d points", models, m, len(points))
+    return {"times": times, "model": models, "precip_ens": arr, "n_members": m}
 
 
 AQ_API = "https://air-quality-api.open-meteo.com/v1/air-quality"
@@ -248,6 +287,7 @@ AQ_API = "https://air-quality-api.open-meteo.com/v1/air-quality"
 def fetch_dust(lat: float, lon: float) -> dict | None:
     """Poussières désertiques (modèle CAMS de Copernicus) : {time_utc: µg/m³}."""
     try:
+        _throttle(1)
         r = requests.get(AQ_API, params={"latitude": lat, "longitude": lon, "hourly": "dust",
                                          "timezone": "GMT", "forecast_days": 4}, timeout=60)
         r.raise_for_status()

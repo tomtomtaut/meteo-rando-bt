@@ -12,6 +12,8 @@ from datetime import datetime, timezone
 import numpy as np
 import requests
 
+from meteo import ecmwf
+
 log = logging.getLogger(__name__)
 
 API = "https://marine-api.open-meteo.com/v1/marine"
@@ -24,6 +26,7 @@ def fetch(points: list[tuple[float, float]]) -> dict | None:
     for c0 in range(0, len(points), CHUNK):
         chunk = points[c0:c0 + CHUNK]
         try:
+            ecmwf._throttle(ecmwf._weight(len(chunk), len(VARS), 5))   # même quota Open-Meteo
             r = requests.get(API, timeout=90, params={
                 "latitude": ",".join(f"{la:.3f}" for la, _ in chunk),
                 "longitude": ",".join(f"{lo:.3f}" for _, lo in chunk),

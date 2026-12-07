@@ -38,6 +38,33 @@ SRC = {
     "png": ("Parc national de la Guadeloupe : état des traces et signes de crue",
             "https://www.guadeloupe-parcnational.fr/sites/guadeloupe-parcnational.fr/files/atoms/files/2019-01-23_etat-traces.pdf"),
     "surf": ("Wikipédia : prévision du surf (houle de vent et houle lointaine)", "https://en.wikipedia.org/wiki/Surf_forecasting"),
+    "kite_dir": ("Peter's Kiteboarding, manuel : viser le vent de travers ou de travers-mer, éviter le vent de terre",
+                 "https://sites.google.com/a/peterskiteboarding.com/kitesurfing-handbook/weather"),
+    "kite_off": ("Surfertoday : le vent de terre pousse vers le large", "https://www.surfertoday.com/kiteboarding/the-ideal-weather-conditions-for-kiteboarding/amp"),
+    "grains": ("Seabreeze : en grain, rafales jusqu'à 50 % au-dessus du vent moyen et vent qui tourne",
+               "https://www.seabreeze.com.au/Articles/Kitesurfing/Winter-Weather-Warning-for-new-Kitesurfers"),
+    "coldpools": ("Vogel et al. 2021 (ACP), grains d'alizé à la Barbade : rafales au front, air plus frais et plus sec",
+                  "https://acp.copernicus.org/articles/21/16609/2021/"),
+    "surf_vent": ("Surf-forecast.com : pourquoi le vent de terre est le meilleur pour le surf", "https://www.surf-forecast.com/pages/faq"),
+    "ecpoint": ("Hewson & Pillosu 2021 (ECMWF) : les modèles globaux sous-estiment les pluies très localisées",
+                "https://www.nature.com/articles/s43247-021-00185-9"),
+    "parc_api": ("Parc national de la Guadeloupe : itinéraires officiels (Geotrek)", "https://geotrek.guadeloupe-parcnational.fr/api/v2/trek/?language=fr"),
+    "hubeau": ("Hub'Eau (eaufrance) : hauteurs d'eau des stations hydrométriques en quasi temps réel",
+               "https://www.data.gouv.fr/dataservices/hubeau-hydrometrie"),
+    "undrr": ("UNDRR : crues éclair, temps de réponse de quelques heures ou moins",
+              "https://www.undrr.org/understanding-disaster-risk/terminology/hips/mh0603"),
+    "crue2021": ("Gendarmerie : montée soudaine des eaux du 3 février 2021 (Lézarde, Acomat, Carbet), 25 personnes secourues",
+                 "https://www.gendarmerie.interieur.gouv.fr/gendinfo/actualites/2021/inondation-soudaine-a-la-guadeloupe-un-important-dispositif-deploye-pour-retrouver-les-victimes"),
+    "mf_pluies": ("La 1ère, d'après Météo-France : 30 mm en 1 h ou 50 à 80 mm en 3 h suffisent pour des inondations",
+                  "https://la1ere.franceinfo.fr/guadeloupe/l-onde-tropicale-n-26-abordera-la-guadeloupe-ce-soir-l-archipel-maintenu-en-vigilance-jaune-pour-fortes-pluies-et-orages-1623719.html"),
+    "ird_pluie": ("IRD : 2 m de pluie par an au niveau de la mer, 10 m au sommet de la Soufrière",
+                  "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/doc34-05/30585.pdf"),
+    "aromeom_doc": ("Météo-France, fiche AROME Outre-Mer : runs à 0h, 6h, 12h et 18h UTC, publiés 7h30 après",
+                    "https://donneespubliques.meteofrance.fr/client/document/docaromeom_225.pdf"),
+    "openmeteo_quota": ("Open-Meteo : API gratuite limitée à 10 000 appels par jour, 5 000 par heure et 600 par minute",
+                        "https://open-meteo.com/en/terms"),
+    "gh_cron": ("GitHub : les tâches planifiées peuvent être retardées en cas de forte charge",
+                "https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule"),
     "periode": ("Mpora : périodes de houle ~10 s (houle de vent) et ~13 s et plus (groundswell)", "https://mpora.com/?p=120862"),
 }
 
@@ -141,23 +168,40 @@ def content() -> tuple[list, str]:
       <p class="piege"><b>Piège.</b> Ce pourcentage est brut : il n'a pas encore été comparé à ce qui est vraiment
       tombé. Un « 30 % » ici n'est pas forcément un vrai 30 % ; c'est le but de la future comparaison avec tes sorties.</p>"""))
 
-    s.append(_sec("riviere", "Rivières : la pluie des 24 h en amont", OUTIL, f"""
-      <p>Une rivière monte avec la pluie tombée sur son bassin, en amont, parfois loin de là où tu es et sans qu'il
-      pleuve sur toi. On cumule donc la pluie sur les points en amont de chaque sortie pendant les 24 h avant le
-      départ, et pendant la sortie.</p>
-      {_table(["Pluie en amont sur 24 h", "Lecture", "Effet sur le score"],
-              [(f"moins de {scoring.RIVER_MEH_24H} mm", "eau basse et claire probable", "aucun"),
-               (f"{scoring.RIVER_MEH_24H} à {scoring.RIVER_BAD_24H} mm", "un peu grossie, eau possiblement trouble", "−15"),
-               (f"{scoring.RIVER_BAD_24H} à {scoring.RIVER_NOGO_24H} mm", "grosse, gués difficiles", "−35"),
-               (f"{scoring.RIVER_NOGO_24H} mm et plus", "crue possible", "Non")])}
-      <p>Pendant la sortie : {scoring.RIVER_NOGO_RATE} mm/h en amont, ou {scoring.RIVER_NOGO_WINDOW} mm cumulés,
-      donnent « Non » (risque de montée des eaux).</p>
-      <p>Ces seuils ne viennent d'aucune source officielle : aucune n'en donne pour les rivières de Guadeloupe. Ce
-      qui est documenté, ce sont les signes sur place, rappelés par la charte de la randonnée et le Parc national :
-      eau qui devient boueuse, feuilles et débris qui flottent = crue qui arrive. Dans ce cas on ne traverse pas,
-      on monte sur un point haut et on attend la décrue. La charte conseille aussi de ne pas partir après 15h.</p>
+    (l1, v1), (l2, v2) = scoring.RIVER_HIGH_24H
+    s.append(_sec("riviere", "Rivières : crue éclair, eaux hautes et niveau mesuré", OUTIL, f"""
+      <p>Une rivière monte avec la pluie tombée sur son bassin, en amont, parfois loin de toi et sans qu'il pleuve
+      sur toi. Sur les petits bassins raides de la Basse-Terre, la crue arrive en moins d'une heure à quelques
+      heures après une averse intense : c'est la définition d'une crue éclair. Le 3 février 2021, une pluie
+      soudaine a fait monter d'un coup le Saut de la Lézarde, le Saut d'Acomat et les Chutes du Carbet ; 25
+      personnes ont été secourues, surtout des randonneurs.</p>
+      {_src("undrr", "crue2021")}
+      <p><b>Ce que l'outil calcule.</b> La pluie moyenne sur le bassin (le point de la sortie et un point en amont),
+      scénario par scénario : 18 scénarios AROME (9 mailles voisines × 2 runs), puis les 51 membres de l'ensemble
+      ECMWF. On cumule dans chaque scénario, puis on lit le résultat. Deux dangers séparés :</p>
+      {_table(["Danger", "Ce qu'on mesure", "Seuil", "Effet"],
+              [("Crue éclair", f"pluie la plus intense sur le bassin, de {scoring.RIVER_FLASH_BEFORE} h avant le départ "
+                f"à la fin, dans les 10 % de scénarios les plus pluvieux",
+                f"{scoring.RIVER_FLASH_1H} mm en 1 h ou {scoring.RIVER_FLASH_3H} mm en 3 h", "Non"),
+               ("Averse pendant la sortie", "même chose, pendant la sortie seulement", f"{scoring.RIVER_SHOWER_1H} mm en 1 h", "−25"),
+               ("Eaux hautes", "pluie sur le bassin les 24 h avant le départ, scénario médian",
+                f"{l1} / {l2} / {scoring.RIVER_NOGO_24H} mm", f"−{v1} / −{v2} / Non")])}
+      <p>Pourquoi ces chiffres : Météo-France parle d'inondations à partir de 30 mm en 1 h ou 50 à 80 mm en 3 h ;
+      dans le lit d'une rivière on est exposé bien avant, d'où des seuils environ trois fois plus bas. Sur le
+      relief, il tombe 4 à 10 m de pluie par an, soit 11 à 27 mm par jour en moyenne : un cumul de 24 h seul ne
+      peut donc pas suffire à interdire une sortie. Ces seuils restent des choix de l'outil ; ils seront calés sur
+      les niveaux mesurés par les stations (archivés à chaque rapport).</p>
+      {_src("mf_pluies", "ird_pluie")}
+      <p><b>Le niveau mesuré.</b> La DEAL publie la hauteur d'eau de ses stations toutes les 5 à 60 minutes. La
+      fiche compare la dernière mesure au dernier mois : « haute » au-dessus de 90 % des mesures du mois, « monte
+      vite » à +5 cm en 30 minutes. Dans les deux cas : « Déconseillé maintenant ». Souvent la station est sur une
+      rivière voisine (le Carbet n'en a pas) : elle dit l'état du versant, pas celui de ta rivière.</p>
+      {_src("hubeau")}
+      <p>Sur place, les signes rappelés par la charte de la randonnée et le Parc national : eau qui devient
+      boueuse, feuilles et débris qui flottent = crue qui arrive. On ne traverse pas, on monte sur un point haut et
+      on attend la décrue.</p>
       {_src("charte", "png")}
-      <p class="piege"><b>Piège.</b> Les crues subites arrivent par temps sec sur place, avec une averse sur les
+      <p class="piege"><b>Piège.</b> Une crue subite arrive par temps sec sur place, avec une averse sur les
       hauteurs. Le chiffre aide à choisir le jour ; sur place, ce sont tes yeux qui décident.</p>"""))
 
     s.append(_sec("alize", "L'alizé vers 1 000 m", ECHELLE, """
@@ -247,14 +291,33 @@ def content() -> tuple[list, str]:
       {per}
       {_src("surf", "periode")}
       <p><b>Surf</b> <span class="b outil">règle de l'outil</span> : la houle doit aussi venir du bon côté pour le spot
-      (−40 sinon).</p>
+      (−40 sinon). Et le vent compte autant que la houle : venant de terre (ou absent), il garde les vagues propres ;
+      venant de la mer, il les hache. Vent de mer : −20 dès 12 km/h, −40 dès 20 km/h ; de travers : −10 dès 15 km/h,
+      −20 dès 25 km/h ; de terre : rien (−10 au-delà de 35 km/h, dur de ramer).</p>
+      {_src("surf_vent")}
       {houle}{pert}
       <p class="piege"><b>Piège.</b> Certains beach breaks marchent mieux avec 9-13 s et ferment avec une houle
       très longue : la période idéale dépend du spot.</p>"""))
 
     s.append(_sec("kite", "Kite et wingfoil", OUTIL, f"""
-      <p>Vent moyen à 10 m, plus une pénalité si les rafales dépassent le vent moyen de plus de 20 km/h (vent haché).</p>
-      {kite}"""))
+      <p>Trois choses : la force du vent moyen à 10 m, sa direction par rapport au spot, et les grains.</p>
+      {kite}
+      <p><b>Direction.</b> Chaque spot a une orientation (la direction vers laquelle regarde la plage). Les écoles
+      conseillent le vent de travers ou de travers-mer et interdisent le vent de terre, qui pousse vers le large.</p>
+      {_table(["Vent par rapport au spot", "Effet"], [("de terre", "Non"), ("travers-terre", "−40"), ("de mer (pousse vers la plage)", "−10"),
+              ("travers, travers-mer", "aucun")])}
+      {_src("kite_dir", "kite_off")}
+      <p><b>Grains.</b> Une averse d'alizé pousse devant elle un front de rafales (l'air refroidi par la pluie qui
+      s'étale), puis laisse souvent un trou de vent derrière. Un modèle horaire ne sait pas dater un grain de vingt
+      minutes ; il sait dire s'il y a des averses autour du spot dans l'heure. L'outil compte la part des scénarios
+      avec averse et le rapport rafales ÷ vent moyen :</p>
+      {_table(["Signal", "Effet"], [(f"averse dans {round(mer.GRAIN_PROBA_FORT * 100)} % des scénarios et rafales ≥ "
+                                     f"{str(mer.GRAIN_RAFALES).replace('.', ',')} × le vent moyen", "−30, grains probables"),
+                                    (f"averse dans {round(mer.GRAIN_PROBA * 100)} % des scénarios", "−15, grains possibles"),
+                                    (f"rafales ≥ {str(mer.IRREG_RAFALES).replace('.', ',')} × le vent moyen", "−10, vent irrégulier")])}
+      {_src("grains", "coldpools")}
+      <p class="piege"><b>Piège.</b> Sur place, le radar et le ciel au vent décident : un grain qui arrive se voit (nuage
+      sombre bas, rideau de pluie). On pose l'aile avant, pas pendant.</p>"""))
 
     s.append(_sec("chaleur", "La chaleur", OUTIL, f"""
       <p>Température à 2 m, à l'ombre. Sur un sentier exposé ou en littoral, au soleil, le ressenti est bien plus
@@ -279,6 +342,16 @@ def content() -> tuple[list, str]:
       colonne « Modèle » dit d'où vient la fenêtre : la veille, AROME doit confirmer. La température au sommet est
       à 2 m, à l'abri du vent : avec le vent et l'humidité, le ressenti est plus froid.</p>"""))
 
+    s.append(_sec("liste", "D'où vient la liste des activités", "", """
+      <p>Deux sources. <b>★ Ta liste</b> : les activités de ta fiche, réglées à la main (points en altitude, point en
+      amont des rivières, station de mesure). <b>Parc national</b> : les itinéraires officiels du Parc, repris à chaque
+      rapport avec leur statut ; un itinéraire marqué impraticable par le Parc est noté « Fermé ». Pour ceux-là, les
+      points météo sont pris automatiquement sur la trace officielle (bout de la trace, point le plus haut ; pour une
+      rivière, un point amont estimé en prolongeant la trace) : c'est plus grossier que tes réglages.</p>
+      <p>Quand un itinéraire du Parc est déjà dans ta liste (nom proche, à moins de 1,5 km), il n'est pas ajouté en
+      double : ton activité garde ses réglages et prend le statut officiel.</p>
+      """ + _src("parc_api") + """"""))
+
     s.append(_sec("modeles", "D'où viennent les chiffres : les modèles", ECHELLE, """
       <ul>
         <li><b>AROME Outre-Mer Antilles</b> (Météo-France) : maille de 2,5 km, le seul qui voit les vallées et les
@@ -291,9 +364,25 @@ def content() -> tuple[list, str]:
         <li><b>Vagues</b> : Open-Meteo Marine (modèles de vagues Météo-France et ECMWF), cases de 5,5 km.</li>
       </ul>
       """ + _src("arome") + """
+      <p><b>Au-delà d'AROME (« tendance »).</b> Après environ deux jours, seule reste la pluie ECMWF, sur une maille où
+      la Basse-Terre est presque plate : la pluie de relief disparaît et le dernier jour paraît trop sec. L'ECMWF le
+      reconnaît lui-même pour les pluies très localisées. L'outil corrige : sur les heures où AROME et ECMWF se
+      recouvrent, il compare leurs cumuls point par point, garde le rapport en moyenne glissante sur environ 5 jours
+      (borné entre ×0,5 et ×4) et l'applique à la pluie ECMWF au-delà d'AROME <span class="b outil">règle de l'outil</span>.
+      Les jours sans AROME sont marqués « tendance ».</p>
+      """ + _src("ecpoint") + """
       <p class="piege"><b>Piège.</b> Comme AROME part de l'état du modèle global, quand ECMWF se trompe au départ
       (onde tropicale mal placée), AROME se trompe souvent avec lui : deux modèles d'accord ne sont pas deux avis
-      totalement indépendants.</p>"""))
+      totalement indépendants.</p>
+      <p><b>Quand le rapport se met à jour.</b> AROME tourne 4 fois par jour et Météo-France publie chaque run
+      7h30 après : vers <b>3h30, 9h30, 15h30 et 21h30</b> (heure de Guadeloupe). Chaque heure, l'outil regarde si un
+      nouveau run est en ligne ; si oui, il calcule le rapport (quelques minutes), sinon il ne fait rien. Entre deux
+      runs, la prévision ne change pas : mettre à jour plus souvent n'apporterait rien. ECMWF n'est rechargé que
+      2 fois par jour (vers 9h30 et 21h30) : un rapport complet coûte environ 3 000 « appels » Open-Meteo, et le quota
+      gratuit est de 10 000 par jour <span class="b outil">règle de l'outil</span>. En haut de l'app, touche l'heure
+      du rapport pour voir de quel run il vient et avec quel délai il a été calculé. GitHub peut lancer la
+      vérification en retard : si l'écart dépasse souvent une heure, c'est lui.</p>
+      """ + _src("aromeom_doc", "openmeteo_quota", "gh_cron") + """"""))
 
     s.append(_sec("confiance", "La confiance", ECHELLE, """
       <p>Trois vérifications, sur la pluie des activités de Basse-Terre de 6h à 18h, classée en sec (moins de 1 mm),
@@ -320,5 +409,5 @@ def content() -> tuple[list, str]:
         ("score", "score"), ("pluie", "pluie"), ("proba", "risque d'averse"), ("riviere", "rivières"),
         ("alize", "alizé"), ("couche", "couche nuageuse"), ("sommet", "sommets"), ("vent", "vent"),
         ("cape", "CAPE"), ("mer", "mer"), ("houle", "houle"), ("kite", "kite"), ("chaleur", "chaleur"),
-        ("poussieres", "poussières"), ("everesting", "Everesting"), ("modeles", "modèles"), ("confiance", "confiance")]
+        ("poussieres", "poussières"), ("everesting", "Everesting"), ("liste", "liste"), ("modeles", "modèles"), ("confiance", "confiance")]
     return toc, "".join(s)

@@ -221,6 +221,9 @@ def to_series(run: datetime, hmax: int, results: dict, inventory: dict, n_points
         "gust": _pick(inventory, [lambda s, t, l, n: s in ("fg10", "i10fg", "10fg", "gust", "max_i10fg"),
                                   lambda s, t, l, n: "wind gust" in n and "eastward" not in n and "northward" not in n]),
         "efg": _pick(inventory, [lambda s, t, l, n: s in ("efg10", "10efg", "max_10efg")]),
+        "wd10": _pick(inventory, [lambda s, t, l, n: s in ("10wdir", "wdir10"), lambda s, t, l, n: n == "10 metre wind direction"]),
+        "u10": _pick(inventory, [lambda s, t, l, n: s in ("10u", "u10"), lambda s, t, l, n: n == "10 metre u wind component"]),
+        "v10": _pick(inventory, [lambda s, t, l, n: s in ("10v", "v10"), lambda s, t, l, n: n == "10 metre v wind component"]),
         "nfg": _pick(inventory, [lambda s, t, l, n: s in ("nfg10", "10nfg", "max_10nfg")]),
     }
     log.info("Champs AROME utilisés : %s", keys)
@@ -269,6 +272,12 @@ def to_series(run: datetime, hmax: int, results: dict, inventory: dict, n_points
         out["t2m"] = v - 273.15 if np.nanmean(v) > 150 else v
     if (v := grab(keys["cape"])) is not None:
         out["cape"] = v
+    # Direction d'où vient le vent (°), pour le kite et le surf
+    if (v := grab(keys["wd10"])) is not None:
+        out["wd10"] = v % 360
+    elif keys["u10"] and keys["v10"]:
+        u, vv = grab(keys["u10"]), grab(keys["v10"])
+        out["wd10"] = (np.degrees(np.arctan2(-u, -vv)) + 360) % 360
     if keys["gust"]:
         out["gust"] = grab(keys["gust"]) * 3.6
     elif keys["efg"] and keys["nfg"]:

@@ -88,7 +88,7 @@ header.top { position:sticky; top:0; z-index:500; background:var(--bg); padding:
 .zsel button.on { background:var(--acc); color:#fff; }
 .hrow { align-items:center; flex-wrap:wrap; row-gap:4px; }
 @media (max-width: 999px) { #age { width:100%; order:3; } }
-#age { font-size:.75rem; } #age.old { color:#b06000; font-weight:600; }
+#age { font-size:.75rem; cursor:pointer; } #age.old { color:#b06000; font-weight:600; }
 .seg { display:flex; gap:4px; margin-top:8px; background:var(--card); border-radius:12px; padding:3px; border:1px solid var(--line); }
 .seg button { flex:1; border:0; background:none; padding:6px 2px; border-radius:9px; font-size:.82rem; line-height:1.15; cursor:pointer; }
 .seg button small { display:block; font-size:.7rem; color:var(--muted); }
@@ -112,6 +112,12 @@ main { max-width:720px; margin:0 auto; padding:10px 12px calc(var(--tabh) + var(
 /* Lignes d'activité */
 .row { display:flex; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); cursor:pointer; }
 .row:last-child { border-bottom:0; }
+.row.off { opacity:.55; }
+.seg button small.tend { color:#b06000; }
+.seg button.on small.tend { color:#ffd9a8; }
+.search { width:100%; box-sizing:border-box; border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-size:.9rem;
+  background:var(--card); color:var(--fg); margin:4px 0 8px; }
+.star { color:#c58a00; }
 .row .t { flex:1; min-width:0; }
 .row .n { font-weight:600; font-size:.93rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .row .s { font-size:.78rem; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -122,6 +128,10 @@ ul.l { margin:6px 0; padding-left:1.1em; font-size:.86rem; } ul.l li { margin:.3
 .q { display:inline-block; width:1.2em; height:1.2em; line-height:1.15em; text-align:center; border-radius:50%; border:1px solid currentColor;
   color:var(--acc); font-size:.7rem; font-weight:700; text-decoration:none; margin-left:4px; vertical-align:1px; }
 .warn { color:#b06000; font-size:.85rem; } .bad { color:#b3261e; font-size:.85rem; }
+.riv { border:1px solid var(--line); border-radius:12px; padding:8px 10px; margin:10px 0; font-size:.85rem; }
+.riv .alert { background:#b3261e; color:#fff; border-radius:8px; padding:6px 8px; margin:6px 0; font-weight:600; }
+.riv svg { width:100%; height:56px; display:block; margin:4px 0; }
+.tag.hot { color:#b3261e; border-color:#b3261e; }
 .tag { font-size:.68rem; border:1px solid currentColor; border-radius:6px; padding:0 4px; color:var(--muted); white-space:nowrap; }
 .conf { color:#fff; border-radius:999px; padding:2px 9px; font-size:.75rem; font-weight:600; white-space:nowrap; }
 /* Barres horaires */
@@ -226,9 +236,9 @@ const SRC = {"AROME": "AROME 2,5 km", "ECMWF-ens": "ECMWF (tendance)", "ECMWF": 
 const DIRS = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
 let D = null, G = null, map = null, rects = [], markers = [], SP = {};
 const ZC = {gp: [16.15, -61.42, 10], dm: [15.42, -61.35, 10]};
-const S = Object.assign({day: 0, cat: "all", ile: "all", cmp: false, h: null, zone: "gp"}, (() => {
+const S = Object.assign({day: 0, cat: "all", ile: "all", cmp: false, h: null, zone: "gp", src: "all", q: ""}, (() => {
   try { return JSON.parse(localStorage.getItem("sortir") || "{}"); } catch (e) { return {}; } })());
-const save = () => { try { localStorage.setItem("sortir", JSON.stringify({cat: S.cat, ile: S.ile, cmp: S.cmp, zone: S.zone})); } catch (e) {} };
+const save = () => { try { localStorage.setItem("sortir", JSON.stringify({cat: S.cat, ile: S.ile, cmp: S.cmp, zone: S.zone, src: S.src})); } catch (e) {} };
 const zoneOf = lat => lat < 15.75 ? "dm" : "gp";
 const Z = () => (day().zones || {})[S.zone] || {};
 
@@ -261,16 +271,41 @@ function header() {
     const [a, b] = dd.title.split(" · ");
     const nm = a === "Aujourd'hui" ? "Auj." : a === "Après-demain" ? "Après-dem." : a === "Dans 3 jours" ? "J+3" : a;
     const btn = document.createElement("button"); btn.className = i === S.day ? "on" : "";
-    btn.innerHTML = `${esc(nm)}<small>${esc(b.split(" ").slice(0, 2).join(" "))}</small>`;
+    btn.innerHTML = `${esc(nm)}<small${dd.tendance ? ' class="tend"' : ""}>${esc(dd.tendance ? "tendance" : b.split(" ").slice(0, 2).join(" "))}</small>`;
+    if (dd.tendance) btn.title = `${b} : au-delà d'AROME, modèle global corrigé du relief (moins fiable)`;
     btn.onclick = () => { S.day = i; render(); }; box.appendChild(btn);
   });
   $("#zones").innerHTML = Object.entries(D.zones || {gp: {nom: "Guadeloupe"}}).map(([k, z]) =>
     `<button class="${S.zone === k ? "on" : ""}" data-zone="${k}">${esc(z.nom)}</button>`).join("");
-  const h = (Date.now() - new Date(D.generated_utc).getTime()) / 36e5;
+  const h = (Date.now() - new Date(D.generated_utc).getTime()) / 36e5, mj = D.maj || {};
   const el = $("#age"); el.className = h > 14 ? "old" : "muted";
   el.textContent = (navigator.onLine === false ? "hors ligne · " : "") + `rapport ${D.generated.split(" à ")[1] || ""}` +
-    (h >= 1 ? ` · il y a ${Math.round(h)} h` : "");
+    (h >= 1 ? ` · il y a ${Math.round(h)} h` : "") +
+    (mj.prochaine_publication && new Date(mj.prochaine_publication) > Date.now() ? ` · suivant vers ${hm(mj.prochaine_publication)}` : "") + " ⓘ";
+  el.onclick = majInfo;
   document.documentElement.style.setProperty("--top", $("#top").offsetHeight + "px");
+}
+
+/* ---------- Fraîcheur du rapport ---------- */
+function hm(iso) {  // heure de Guadeloupe, « 15h30 »
+  const [hh, mm] = new Date(iso).toLocaleTimeString("fr-FR", {timeZone: "America/Guadeloupe", hour: "2-digit", minute: "2-digit"}).split(":");
+  return `${+hh}h${mm}`;
+}
+function dur(min) { return min < 60 ? `${Math.max(0, min)} min` : `${Math.floor(min / 60)} h${min % 60 ? " " + String(min % 60).padStart(2, "0") : ""}`; }
+function majInfo() {
+  const mj = D.maj || {}, h = (Date.now() - new Date(D.generated_utc).getTime()) / 36e5;
+  let t = `<h2>Fraîcheur du rapport</h2><p>Calculé à <b>${hm(D.generated_utc)}</b>${h >= 1 ? ` (${ago(h)})` : ""}.</p><ul class="small">`;
+  if (mj.arome_run) {
+    const ec = mj.ecart_min;
+    t += `<li><b>AROME</b> (2,5 km, sert jusqu'à J+1) : run de ${new Date(mj.arome_run).getUTCHours()}h UTC, publié par Météo-France vers ${hm(mj.arome_publie)}` +
+      ` → rapport calculé ${dur(ec)} après. ${ec > 75 ? "<span class='warn'>Retard : GitHub a lancé le calcul tard.</span>" : "Normal : la vérification a lieu chaque heure."}</li>`;
+  } else t += `<li><b>AROME</b> indisponible pour ce rapport : tout vient d'ECMWF, moins précis sur le relief.</li>`;
+  if (mj.ecmwf_utc) t += `<li><b>ECMWF</b> (au-delà d'AROME) : ${mj.ecmwf_frais ? "rechargé pour ce rapport" : `copie de ${hm(mj.ecmwf_utc)}`}. ` +
+    `Il n'est rechargé que 2 fois par jour (vers 9h30 et 21h30) pour rester dans le quota gratuit d'Open-Meteo : il ne sert qu'au-delà d'AROME, où une copie de quelques heures change peu.</li>`;
+  if (mj.prochaine_publication) t += `<li><b>Prochain run AROME</b> publié vers ${hm(mj.prochaine_publication)} : le rapport suit dans l'heure si GitHub lance le calcul à temps.</li>`;
+  t += `<li><b>Niveau des rivières</b> : en direct dans les fiches (stations DEAL), indépendant du rapport.</li></ul>`;
+  t += `<p class="xs muted">L'app relit le rapport quand tu la rouvres, et toutes les 30 min si elle reste ouverte. ${Q("modeles")}</p>`;
+  openSheet(t);
 }
 
 /* ---------- Le point ---------- */
@@ -360,16 +395,71 @@ function evHtml(ev) {
 }
 
 /* ---------- Activités : une seule liste ---------- */
-function rowHtml(id, single) {
+/* ---------- Rivières : niveau mesuré (stations DEAL, Hub'Eau) ---------- */
+const LIVE = {};
+function stOf(sp) {
+  const p = sp && sp.station; if (!p || !D.stations) return null;
+  const st = D.stations[p.code]; if (!st) return null;
+  const m = Object.assign({}, st, LIVE[p.code] || {}, {lien: p.lien});
+  if (m.ok && m.t) { m.age_h = (Date.now() - Date.parse(m.t)) / 3.6e6; Object.assign(m, classifyJS(m)); }  // l'âge compte au moment où tu regardes
+  return m;
+}
+function classifyJS(s) {  // mêmes règles que meteo/hydro.py (seuils envoyés dans data.json)
+  const R = D.hydro || {stale_h: 3, rise30: 50}, fresh = s.age_h !== undefined && s.age_h <= R.stale_h;
+  const etat = s.p90 == null ? "historique trop court" : s.h >= s.p90 ? "haute" : s.h >= s.p75 ? "un peu haute" : "habituelle";
+  const tend = s.d30 != null && s.d30 >= R.rise30 ? "monte vite" : s.d60 != null && s.d60 >= 20 ? "monte" : s.d60 != null && s.d60 <= -20 ? "baisse" : "stable";
+  return {etat, tendance: tend, alerte: fresh && (etat === "haute" || tend === "monte vite"), fraiche: fresh};
+}
+function liveFetch(code) {  // dernière heure de mesures, en direct ; si le navigateur bloque, on garde le rapport
+  const u = `https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=${code}&grandeur_hydro=H&size=30&sort=desc&fields=date_obs,resultat_obs`;
+  return fetch(u).then(r => r.json()).then(js => {
+    const a = (js.data || []).filter(x => x.resultat_obs != null).map(x => [Date.parse(x.date_obs), x.resultat_obs]);
+    if (!a.length) return;
+    const [t, h] = a[0], near = m => { const c = a.find(x => Math.abs(x[0] - (t - m * 60000)) <= 12 * 60000); return c ? h - c[1] : null; };
+    const st = Object.assign({}, D.stations[code], {h, t: new Date(t).toISOString(), age_h: (Date.now() - t) / 3.6e6, d30: near(30), d60: near(60), live: true});
+    LIVE[code] = Object.assign({h: st.h, t: st.t, age_h: st.age_h, d30: st.d30, d60: st.d60, live: true}, classifyJS(st));
+  }).catch(() => {});
+}
+function ago(h) { return h < 1 ? `il y a ${Math.max(1, Math.round(h * 60))} min` : h < 48 ? `il y a ${Math.round(h)} h` : `il y a ${Math.round(h / 24)} j`; }
+function sparkline(st) {
+  const v = st.serie48 || [], ok = v.filter(x => x != null);
+  if (ok.length < 3) return "";
+  const lo = Math.min(...ok, st.p50 ?? Infinity) * 0.95, hi = Math.max(...ok, st.p90 ?? -Infinity) * 1.05, W = 300, H = 56;
+  const X = i => (i / (v.length - 1)) * W, Y = x => H - ((x - lo) / (hi - lo || 1)) * H;
+  let path = "", pen = false;
+  v.forEach((x, i) => { if (x == null) { pen = false; return; } path += `${pen ? "L" : "M"}${X(i).toFixed(1)},${Y(x).toFixed(1)}`; pen = true; });
+  const line = (y, c, t) => y == null ? "" : `<line x1="0" x2="${W}" y1="${Y(y).toFixed(1)}" y2="${Y(y).toFixed(1)}" stroke="${c}" stroke-dasharray="4 3" stroke-width="1"/><text x="${W - 2}" y="${(Y(y) - 2).toFixed(1)}" font-size="9" text-anchor="end" fill="${c}">${t}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Hauteur d'eau sur 48 h">${line(st.p50, "var(--muted)", "habituel")}${line(st.p90, "#b06000", "haut")}<path d="${path}" fill="none" stroke="var(--acc)" stroke-width="2"/></svg>`;
+}
+function rivBlock(sp) {
+  const st = stOf(sp);
+  if (!st) return "";
+  const head = `<b>Rivière maintenant</b><div class="xs muted">Mesure DEAL : ${esc(st.riviere)}, station ${esc(st.nom)} · ${esc(st.lien)}</div>`;
+  if (!st.ok) return `<div class="riv" id="riv-now">${head}<div class="small muted">La station ne transmet pas de mesure en ce moment.</div></div>`;
+  const cm = x => x == null ? "—" : n(x / 10, 0) + " cm";
+  const ETAT = {"habituelle": "Niveau habituel", "un peu haute": "Niveau un peu haut", "haute": "Niveau haut", "historique trop court": "Historique trop court pour comparer"};
+  const tend = st.tendance && st.tendance !== "stable" ? `, ${st.tendance}${st.d60 != null ? ` (${st.d60 >= 0 ? "+" : ""}${n(st.d60 / 10, 0)} cm en 1 h)` : ""}` : st.tendance ? ", stable" : "";
+  let h = `<div class="riv" id="riv-now">${head}`;
+  if (st.alerte) h += `<div class="alert">Déconseillé maintenant : rivière ${st.etat === "haute" ? "haute" : "qui monte vite"}. Sur place, eau boueuse et feuilles qui flottent = crue qui arrive.</div>`;
+  h += `<div>${esc(ETAT[st.etat] || st.etat)}${tend}. Hauteur à la station ${cm(st.h)} (habituel ${cm(st.p50)}, haut à partir de ${cm(st.p90)}).</div>`;
+  h += sparkline(st);
+  h += `<div class="xs muted">${st.fraiche ? "" : "⚠ Mesure ancienne : la station n'a rien transmis depuis. "}Mesure ${ago(st.age_h)}${st.live ? " (en direct)" : " (au moment du rapport)"} · courbe des 48 dernières heures · « habituel » et « haut » = 50 % et 90 % des mesures du dernier mois · <a href="${esc(st.fiche)}" target="_blank" rel="noopener">fiche de la station</a> ${Q("riviere")}</div>`;
+  if (/voisine/.test(st.lien)) h += `<div class="xs muted">Station sur une rivière voisine : elle indique l'état du versant, pas une mesure de cette rivière.</div>`;
+  return h + `</div>`;
+}
+function rowHtml(id, single, off) {
   const sp = SP[id], r = sc(id);
   if (!sp) return "";
+  const star = sp.liste === "moi" && S.src === "all" ? `<span class="star" title="Ta liste">★</span> ` : "";
   const when = r.start ? `${r.start} → ${r.end}${r.passe ? " (passé)" : ""}` : "";
   const why = (r.reasons || [])[0] || "";
+  const st = isToday() ? stOf(sp) : null;
+  const tagRiv = st && st.alerte ? `<span class="tag hot">${st.etat === "haute" ? "rivière haute" : "monte vite"}</span> ` : "";
   let right = badge(r);
   const cmp = S.cmp && !single;
   if (cmp) right = `<span class="cmp">` + D.days.map(dd => badge((dd.scores || {})[id], true)).join("") + `</span>`;
-  return `<div class="row" data-id="${esc(id)}">${cmp ? "" : right}<div class="t"><div class="n">${esc(sp.nom)}</div>` +
-    `<div class="s">${esc([when, why, sp.ile].filter(Boolean).join(" · "))}</div></div>${cmp ? right : ""}</div>`;
+  return `<div class="row${off ? " off" : ""}" data-id="${esc(id)}">${cmp ? "" : right}<div class="t"><div class="n">${star}${esc(sp.nom)}</div>` +
+    `<div class="s">${tagRiv}${esc([when, why, sp.ile].filter(Boolean).join(" · "))}</div></div>${cmp ? right : ""}</div>`;
 }
 function vActivites() {
   const inZone = D.spots.filter(s => (s.zone || "gp") === S.zone);
@@ -378,12 +468,23 @@ function vActivites() {
   h += `<div class="chips" id="f-ile">` + [["all", "Toutes les îles"], ...iles.map(x => [x, x])].map(([k, v]) => `<button class="chip ${S.ile === k ? "on" : ""}" data-ile="${esc(k)}">${esc(v)}</button>`).join("") +
     `<button class="chip ${S.cmp ? "on" : ""}" data-cmp="1">Comparer 3 jours</button></div>`;
   if (S.ile !== "all" && !iles.includes(S.ile)) S.ile = "all";
-  const list = inZone.filter(s => (S.cat === "all" || s.cat === S.cat) && (S.ile === "all" || s.ile === S.ile))
+  h += `<div class="chips" id="f-src">` + [["all", "Tout"], ["moi", "★ Ma liste"], ["parc", "Parc national"]].map(([k, v]) =>
+    `<button class="chip ${S.src === k ? "on" : ""}" data-src="${k}">${v}</button>`).join("") + `</div>`;
+  h += `<input class="search" id="q" type="search" placeholder="Rechercher une activité…" value="${esc(S.q)}" autocomplete="off">`;
+  return h + `<div id="act-list">${actList(inZone)}</div>`;
+}
+function norm(x) { return String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function actList(inZone) {
+  inZone = inZone || D.spots.filter(s => (s.zone || "gp") === S.zone);
+  const q = norm(S.q).trim();
+  const list = inZone.filter(s => (S.cat === "all" || s.cat === S.cat) && (S.ile === "all" || s.ile === S.ile)
+      && (S.src === "all" || (s.liste || "moi") === S.src) && (!q || norm(s.nom + " " + (s.secteur || "")).includes(q)))
     .map(s => ({s, r: sc(s.id)})).sort((a, b) => (b.r.label === "Non" ? -1 : b.r.score ?? -1) - (a.r.label === "Non" ? -1 : a.r.score ?? -1));
+  if (!list.length) return `<div class="card"><p class="small muted">Aucune activité avec ces filtres.</p></div>`;
   const good = list.filter(x => x.r.label !== "Non" && (x.r.score ?? 0) >= 35), bad = list.filter(x => !good.includes(x));
-  h += `<div class="card">${good.map(x => rowHtml(x.s.id)).join("") || `<p class="small muted">Rien de recommandé avec ces filtres.</p>`}</div>`;
-  if (bad.length) h += `<button class="more" data-tog="avoid">À éviter ou déconseillé (${bad.length})</button><div id="avoid" class="card" hidden>${bad.map(x => rowHtml(x.s.id)).join("")}</div>`;
-  return h;
+  let h = `<div class="card">${good.map(x => rowHtml(x.s.id)).join("")}`;
+  if (bad.length) h += `<p class="xs muted" style="margin:10px 0 0">À éviter ou déconseillé ce jour-là (${bad.length}) :</p>` + bad.map(x => rowHtml(x.s.id, false, true)).join("");
+  return h + `</div>`;
 }
 
 /* ---------- Fiche d'une activité ---------- */
@@ -394,8 +495,10 @@ function hourInfo(sp, x) {
   if (["mer", "surf", "kite"].includes(sp.cat)) {
     if (sp.cat === "surf") L.push(`houle ${n(b.houle, 1)} m · ${n(b.periode)} s · de ${dirName(b.dir)}`); else L.push(`creux ${n(b.creux, 1)} m`);
     L.push(`vent ${n(b.vent)} km/h (${b.vent === null || b.vent === undefined ? "—" : Math.round(b.vent / 1.852)} nœuds)`);
+    if (b.rel) L.push(`vent ${b.rel} (de ${dirName(b.dirv)})`);
+    if (sp.cat === "kite" && b.proba_grain) L.push(`averse dans ${b.proba_grain} % des scénarios`);
   }
-  if (b.amont !== undefined && b.amont !== null) L.push(`amont ${n(b.amont, 1)} mm/h`);
+  if (b.amont !== undefined && b.amont !== null) L.push(`bassin ${n(b.amont, 1)} mm/h (10 % des scénarios les plus pluvieux)`);
   L.push(`rafales ${n(b.rafales)} km/h`);
   if (b.t2m !== undefined && b.t2m !== null) L.push(`${n(b.t2m)} °C`);
   if (b.orage) L.push("orage possible");
@@ -409,11 +512,12 @@ function hoursTable(sp, r) {
   const pl = b => n(b.pluie, 1) + (b.proba ? ` (${b.proba} %)` : "");
   const C = {
     rando: [["Pluie mm/h", pl, "pluie"], ["Rafales", b => n(b.rafales), "vent"], ["Vent", b => n(b.vent), "vent"], ["°C", b => n(b.t2m), "chaleur"], ["Nuages bas", b => n(b.nuages_bas) + " %", "couche"]],
-    riviere: [["Pluie mm/h", pl, "pluie"], ["Amont mm/h", b => n(b.amont, 1), "riviere"], ["Rafales", b => n(b.rafales), "vent"], ["°C", b => n(b.t2m), "chaleur"]],
+    riviere: [["Pluie mm/h", pl, "pluie"], ["Bassin mm/h", b => n(b.amont, 1), "riviere"], ["Rafales", b => n(b.rafales), "vent"], ["°C", b => n(b.t2m), "chaleur"]],
     mer: [["Creux m", b => n(b.creux, 1), "mer"], ["Vent", b => n(b.vent), "vent"], ["Rafales", b => n(b.rafales), "vent"], ["Pluie", pl, "pluie"]],
-    surf: [["Houle m", b => n(b.houle, 1), "houle"], ["Période s", b => n(b.periode), "houle"], ["Direction", b => dirName(b.dir), "houle"], ["Vent", b => n(b.vent), "vent"]],
+    surf: [["Houle m", b => n(b.houle, 1), "houle"], ["Période s", b => n(b.periode), "houle"], ["Direction", b => dirName(b.dir), "houle"], ["Vent", b => n(b.vent), "vent"], ["Vent / spot", b => b.rel ? `${b.rel} (${dirName(b.dirv)})` : "—", "houle"]],
     kite: [["Vent (nœuds)", b => n(b.vent) + (b.vent ? ` (${Math.round(b.vent / 1.852)})` : ""), "kite"], ["Rafales", b => n(b.rafales), "vent"],
-      ["Écart", b => (b.rafales ?? null) !== null && (b.vent ?? null) !== null ? n(b.rafales - b.vent) : "—", "kite"], ["Pluie", pl, "pluie"]],
+      ["Rafales ÷ vent", b => b.rafales && b.vent ? n(b.rafales / b.vent, 1) : "—", "kite"], ["Vent / spot", b => b.rel ? `${b.rel} (${dirName(b.dirv)})` : "—", "kite"],
+      ["Averse (scénarios)", b => b.proba_grain ? b.proba_grain + " %" : "—", "kite"], ["Pluie", pl, "pluie"]],
   };
   const E = D.etats || {};
   let c = C[sp.cat] || C.rando;
@@ -428,11 +532,21 @@ function hoursTable(sp, r) {
 function fiche(id) {
   const sp = SP[id], r = sc(id), d = r.detail;
   if (!sp) return;
+  S.fiche = id;
   let h = `<h2>${esc(sp.nom)}</h2><div class="ch"><div class="small muted">${esc([sp.ile, sp.secteur, CATS[sp.cat], sp.niveau].filter(Boolean).join(" · "))}</div>${badge(r)}</div>`;
   h += `<p class="small"><b>${esc(day().title)}</b>${r.start ? ` · départ ${r.start} → retour ${r.end}` : ""}${r.passe ? " <span class='tag'>créneau passé</span>" : ""} <span class="muted">· ${esc(SRC[r.source] || r.source || "")}</span></p>`;
   if ((r.reasons || []).length) h += `<p class="small">${esc(r.reasons.join(" · "))}</p>`;
+  if (sp.station) h += isToday() ? rivBlock(sp) : `<p class="xs muted">Niveau mesuré de la rivière : visible le jour même (onglet Aujourd'hui).</p>`;
+  const off = sp.officiel;
+  if (off && off.impraticable) h += `<p class="bad">⛔ Itinéraire marqué impraticable par le Parc national : fermé.</p>`;
   if (sp.acces) h += `<p class="warn">⚠ ${esc(sp.acces)}</p>`;
   if (sp.conseil) h += `<p class="small muted">${esc(sp.conseil)}</p>`;
+  if (off) h += `<p class="xs muted">${sp.auto ? "Itinéraire officiel du Parc national, ajouté automatiquement : points météo pris sur la trace (moins précis que tes réglages). " : "★ Ta liste · "}` +
+    `${off.impraticable ? "" : "ouvert selon le Parc national · "}` +
+    `${off.difficulte ? esc(off.difficulte) + " · " : ""}${off.km ? n(off.km, 1) + " km · " : ""}${off.denivele ? off.denivele + " m D+ · " : ""}` +
+    `${off.pdf ? `<a href="${esc(off.pdf)}" target="_blank" rel="noopener">fiche officielle du Parc</a>` : ""} ${Q("liste")}</p>`;
+  if (sp.relief && Math.abs(sp.relief - 1) >= 0.15 && /^ECMWF/.test(r.source || "")) h += `<p class="xs muted">Pluie du modèle global corrigée du relief : ×${n(sp.relief, 1)} (appris en comparant AROME et ECMWF ces derniers jours) ${Q("modeles")}</p>`;
+  if (sp.cat === "kite") h += `<p class="xs"><a href="https://www.windy.com/?radar,${sp.lat.toFixed(3)},${sp.lon.toFixed(3)},11" target="_blank" rel="noopener">Radar en direct (Windy)</a> <span class="muted">: avant de gréer, regarde si des grains arrivent au vent.</span></p>`;
   const [st, du] = win(r), past = isToday() ? nowGP() : -1;
   if ((r.departs || []).length > 1) h += `<p class="small" style="margin:10px 0 0"><b>Si je pars à…</b> <span class="xs muted">sortie de ${du} h, touche une heure</span></p><div class="strip">` +
     r.departs.map(x => `<span data-dep="${esc(id)}|${x.h}" class="${x.h === st ? "sel" : ""} ${x.h < past ? "faded" : ""}" style="background:${color(x.nogo ? 0 : x.s)}" title="${x.h}h → ${x.h + du}h · ${x.nogo ? "déconseillé" : x.s}${x.r.length ? " · " + esc(x.r.join(" · ")) : ""}">${x.h}h</span>`).join("") +
@@ -455,9 +569,25 @@ function fiche(id) {
       `<li>Note finale : <b>${d.final}</b></li></ul></div>`;
   }
   openSheet(h);
+  if (sp.station && isToday() && D.stations) liveFetch(sp.station.code).then(() => {
+    const el = document.getElementById("riv-now");
+    if (el && $("#sheet").classList.contains("on")) el.outerHTML = rivBlock(sp);
+  });
+}
+let liveDone = 0;
+function liveAll() {  // une fois par 10 min : niveaux en direct pour les pastilles des listes
+  if (!D.stations || Date.now() - liveDone < 600000) return;
+  liveDone = Date.now();
+  const codes = [...new Set(D.spots.filter(s => s.station).map(s => s.station.code))];
+  Promise.all(codes.map(liveFetch)).then(() => {
+    const changed = codes.some(c => LIVE[c] && !!LIVE[c].alerte !== !!(D.stations[c] || {}).alerte);
+    const t = tab();
+    if (!changed || $("#sheet").classList.contains("on") || !isToday() || (t !== "activites" && t !== "point")) return;
+    const y = scrollY; $("#view").innerHTML = t === "activites" ? vActivites() : vPoint(); scrollTo(0, y);
+  });
 }
 function openSheet(h) { $("#sheet-body").innerHTML = h; $("#sheet").classList.add("on"); $("#sheet .pane").scrollTop = 0; }
-function closeSheet() { $("#sheet").classList.remove("on"); }
+function closeSheet() { $("#sheet").classList.remove("on"); S.fiche = null; }
 
 /* ---------- Carte ---------- */
 function mapCat() { return S.cat === "all" ? "rando" : S.cat; }
@@ -468,7 +598,7 @@ function cellText(i) {
   let t = `<h2>${CATS[cat]} · ${dd.hours[h]}h</h2><div class="ch"><div class="small muted">${esc(c.ile || "En mer")} · case de ${c.kind === "mer" ? "5,5 km (vagues)" : "2,5 km (AROME)"}${c.alt !== null ? " · relief ~" + c.alt + " m" : ""}</div>${badge(sc2)}</div>`;
   const L = [];
   const pl = R("pluie"); L.push(`Pluie : ${n(pl, 1)} mm/h${R("proba") ? ` (risque d'averse ${R("proba")} %)` : ""}${Q("pluie")}`);
-  if (cat === "riviere") L.push(`Pluie des 24 h avant (amont, 90e percentile) : ${n(R("pluie24"), 1)} mm${Q("riviere")}`);
+  if (cat === "riviere") L.push(`Pluie des 24 h avant (scénario médian) : ${n(R("pluie24"), 1)} mm · averse la plus forte de 3 h avant à l'heure (10 % des scénarios les plus pluvieux) : ${n(R("crue1h"), 1)} mm en 1 h${Q("riviere")}`);
   if (["mer", "surf", "kite"].includes(cat)) {
     L.push(`Creux : ${n(R("vagues"), 1)} m${Q("mer")}`);
     L.push(`Houle : ${n(R("houle"), 1)} m · ${n(R("periode"))} s · de ${R("dir_houle") || "—"}${Q("houle")}`);
@@ -526,7 +656,7 @@ function render() {
   if (isMap) {
     const go = () => { if (!map) initMap(); drawMap(); setTimeout(() => map.invalidateSize(), 50); };
     if (G) go(); else { $("#legend").textContent = "Chargement de la carte…";
-      fetch(BASE + "grid.json").then(r => r.json()).then(g => { G = g; go(); }).catch(e => $("#legend").textContent = "Carte indisponible : " + e); }
+      fetch(BASE + "grid.json", {cache: "no-cache"}).then(r => r.json()).then(g => { G = g; go(); }).catch(e => $("#legend").textContent = "Carte indisponible : " + e); }
     return;
   }
   const v = $("#view");
@@ -536,9 +666,10 @@ function render() {
     const sec = location.hash.split("/")[1]; const el = sec && document.getElementById(sec);
     if (el) setTimeout(() => el.scrollIntoView({block: "start"}), 30); else window.scrollTo(0, 0);
   } else v.innerHTML = vPoint();
+  if (isToday() && t !== "comprendre") liveAll();
 }
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-tog],[data-id],[data-go],[data-cat],[data-ile],[data-cmp],[data-why],[data-cam],[data-fday],[data-zone],[data-dep],[data-hr]");
+  const el = e.target.closest("[data-tog],[data-id],[data-go],[data-cat],[data-ile],[data-cmp],[data-why],[data-cam],[data-fday],[data-zone],[data-dep],[data-hr],[data-src]");
   if (!el || e.target.closest("a.q")) { if (e.target.closest("a.q")) closeSheet(); return; }
   if (el.dataset.tog) { const x = document.getElementById(el.dataset.tog); if (x) { x.hidden = !x.hidden;
       if (el.classList.contains("more") && el.dataset.tog === "avis-more") el.textContent = x.hidden ? "Lire l'analyse" : "Masquer l'analyse"; } return; }
@@ -564,6 +695,7 @@ document.addEventListener("click", e => {
   if (el.dataset.go) { location.hash = el.dataset.go; return; }
   if (el.dataset.cat) { S.cat = el.dataset.cat; save(); if (tab() === "carte") drawMap(); else render(); return; }
   if (el.dataset.ile) { S.ile = el.dataset.ile; save(); render(); return; }
+  if (el.dataset.src) { S.src = el.dataset.src; save(); render(); return; }
   if (el.dataset.cmp) { S.cmp = !S.cmp; save(); render(); return; }
   if (el.dataset.fday) { S.day = +el.dataset.fday; header(); if (tab() === "carte") drawMap(); else if (tab() !== "comprendre") $("#view").innerHTML = tab() === "activites" ? vActivites() : vPoint(); fiche(el.dataset.fid); return; }
   if (el.dataset.cam) { const i = +el.dataset.cam, box = document.getElementById("cam" + i), w = D.webcams[i];
@@ -574,17 +706,42 @@ document.addEventListener("click", e => {
     const E = D.etats || {}, st = x.etats[hh];
     box.innerHTML = `<b>${hh}h : ${esc((E[st || "none"] || ["—"])[0])}</b><ul>` + ((x.pourquoi || {})[hh] || []).map(l => `<li>${esc(l)}</li>`).join("") + `</ul>${Q("sommet")}`; }
 });
+document.addEventListener("input", e => {
+  if (e.target.id !== "q") return;
+  S.q = e.target.value; const box = $("#act-list"); if (box) box.innerHTML = actList();
+});
 $("#sheet .bg").onclick = closeSheet; $("#sheet .x").onclick = closeSheet;
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 window.addEventListener("hashchange", render);
 window.addEventListener("online", header); window.addEventListener("offline", header);
 
-fetch(BASE + "data.json").then(r => r.json()).then(d => {
+fetch(BASE + "data.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
   D = d; D.spots.forEach(s => SP[s.id] = s);
   const today = new Date().toLocaleDateString("en-CA", {timeZone: "America/Guadeloupe"});
   const i = D.days.findIndex(x => x.date === today); S.day = i >= 0 ? i : 0;
   render();
 }).catch(e => { $("#view").innerHTML = `<p class="bad">Données indisponibles (${esc(e)}). Sans réseau, l'app affiche le dernier rapport gardé s'il existe.</p>`; });
+
+/* Relecture du rapport : l'app installée reste en mémoire en arrière-plan ; sans ça, elle garderait
+   le rapport chargé à son ouverture. On garde l'onglet, le jour (par sa date) et la fiche ouverte. */
+let lastCheck = Date.now();
+function refresh() {
+  if (!D || document.visibilityState !== "visible" || Date.now() - lastCheck < 60e3) return;
+  lastCheck = Date.now();
+  fetch(BASE + "data.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
+    if (!d || !d.days || d.generated_utc === D.generated_utc) { header(); return; }
+    const keep = day().date, open = S.fiche;
+    D = d; SP = {}; D.spots.forEach(s => SP[s.id] = s); G = null;
+    const i = D.days.findIndex(x => x.date === keep);
+    const today = new Date().toLocaleDateString("en-CA", {timeZone: "America/Guadeloupe"});
+    S.day = i >= 0 ? i : Math.max(0, D.days.findIndex(x => x.date === today));
+    render();
+    if (open && SP[open]) fiche(open);
+  }).catch(() => header());
+}
+document.addEventListener("visibilitychange", refresh);
+window.addEventListener("focus", refresh);
+setInterval(refresh, 30 * 60e3);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body></html>
