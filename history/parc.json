@@ -1,0 +1,3105 @@
+[
+{
+"id": 1210,
+"nom": "1ère Chute du Carbet",
+"depart": "Aire d'accueil des Chutes du Carbet, Capesterre-Belle-Eau",
+"duree_h": 3.0,
+"km": 4.8,
+"denivele": 504,
+"alt_max": 884,
+"difficulte": "Difficile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Attention, traversée de rivière. L'itinéraire peut être dangereux en cas de pluie. Ne pas s'y engager s'il a plu la veille ou si le mauvais temps est annoncé. En cas de montée des eaux, ne pas tenter de traverser la rivière, attendre la décrue. --- En milieu naturel, la prudence et la vigilance doivent être…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1210/first-chute-du-carbet-waterfall.pdf",
+"dep": [
+16.04218,
+-61.63801,
+594
+],
+"top": [
+16.04594,
+-61.64971,
+884
+],
+"far": [
+16.04561,
+-61.65179,
+875
+]
+},
+{
+"id": 1208,
+"nom": "2ème Chute du Carbet",
+"depart": "Aire d'accueil des Chutes du Carbet, Capesterre-Belle-Eau",
+"duree_h": 1.5,
+"km": 1.4,
+"denivele": 71,
+"alt_max": 622,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Zone de détente",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Sentier ok. L'accès au pied de la 2ème Chute du Carbet est interdit au public en raison des risques d'éboulements (cf. arrêté municipal de Capesterre Belle-Eau n°2011-99 du 19.07.2011). --- En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1208/second-chute-du-carbet-waterfall.pdf",
+"dep": [
+16.04218,
+-61.63801,
+594
+],
+"top": [
+16.04199,
+-61.64085,
+622
+],
+"far": [
+16.04336,
+-61.64372,
+584
+]
+},
+{
+"id": 16908,
+"nom": "3ème Chute du Carbet",
+"depart": "à Petit-Marquisat, au dessus de Routhiers, à Capesterre-Belle-Eau.",
+"duree_h": 2.0,
+"km": 3.7,
+"denivele": 197,
+"alt_max": 444,
+"difficulte": "Moyen",
+"type_parcours": "Aller-retour",
+"themes": [
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "29/06/2026 : cause rupture de la rambarde de sécurité de la plateforme d'observation et chute d'un arbre sur le carbet du parking de départ à \"Petit Marquisat\", fermeture du sentier de la 3ème Chute du Carbet. La réouverture au public sera possible sous réserve de la réalisation des travaux. --- L'accès au pied de la…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/16908/third-carbet-waterfall.pdf",
+"dep": [
+16.04517,
+-61.61545,
+331
+],
+"top": [
+16.04805,
+-61.62521,
+444
+],
+"far": [
+16.04669,
+-61.62585,
+433
+]
+},
+{
+"id": 3603,
+"nom": "Bains Chauds Matouba",
+"depart": "Maison forestière de Matouba, Saint-Claude",
+"duree_h": 3.0,
+"km": 4.7,
+"denivele": 383,
+"alt_max": 1042,
+"difficulte": "Moyen",
+"type_parcours": "Aller-retour",
+"themes": [
+"Zone de détente",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Se conformer aux informations relatives à la qualité des eaux de baignade affichées sur…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/3603/hot-springs-of-matouba.pdf",
+"dep": [
+16.04669,
+-61.69183,
+681
+],
+"top": [
+16.05034,
+-61.67451,
+1042
+],
+"far": [
+16.05028,
+-61.67425,
+1042
+]
+},
+{
+"id": 10464,
+"nom": "Bains Chauds Matouba par Papaye",
+"depart": "derrière le chateau d'eau, au dessus de la clinique de Matouba/Papaye, Saint-Claude.",
+"duree_h": 1.0,
+"km": 1.3,
+"denivele": 112,
+"alt_max": 938,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Paysage agricole"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parking non surveillé.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10464/papaye-bains-chauds-matouba-liaison.pdf",
+"dep": [
+16.04628,
+-61.68555,
+864
+],
+"top": [
+16.04792,
+-61.68073,
+938
+],
+"far": [
+16.04987,
+-61.67932,
+925
+]
+},
+{
+"id": 3693,
+"nom": "Bassin Bleu",
+"depart": "parking au départ de la trace du Bassin Bleu",
+"duree_h": 1.5,
+"km": 2.2,
+"denivele": 84,
+"alt_max": 601,
+"difficulte": "Très facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Se conformer aux informations relatives à la qualité des eaux de baignade affichées sur…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/3693/bassin-bleu.pdf",
+"dep": [
+16.01786,
+-61.66616,
+601
+],
+"top": [
+16.01786,
+-61.66616,
+601
+],
+"far": [
+16.01112,
+-61.6713,
+585
+]
+},
+{
+"id": 58,
+"nom": "Boucle Galion / Armistice",
+"depart": "Bains Jaunes, Saint-Claude",
+"duree_h": 3.5,
+"km": 6.2,
+"denivele": 427,
+"alt_max": 1169,
+"difficulte": "Difficile",
+"type_parcours": "Boucle",
+"themes": [
+"Géologie",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Attention, traversée de rivière. L'itinéraire peut être dangereux en cas de pluie. Ne pas s'y engager s'il a plu la veille ou si le mauvais temps est annoncé. En cas de montée des eaux, ne pas tenter de traverser la rivière, attendre la décrue. --- En milieu naturel, la prudence et la vigilance doivent être…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/58/galion-armistice-circuit.pdf",
+"dep": [
+16.03449,
+-61.67013,
+953
+],
+"top": [
+16.03864,
+-61.66002,
+1169
+],
+"far": [
+16.03352,
+-61.6546,
+1140
+]
+},
+{
+"id": 3785,
+"nom": "Boucle Tête Allègre / Sofaïa",
+"depart": "Depuis la route forestière de la Muraille",
+"duree_h": 6.0,
+"km": 14.3,
+"denivele": 876,
+"alt_max": 754,
+"difficulte": "Difficile",
+"type_parcours": "Boucle",
+"themes": [
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Cet itinéraire est dangereux en cas de pluie. Ne pas s'y engager s'il a plu la veille ou si le mauvais temps est annoncé. En cas de montée des eaux, ne pas tenter de traverser la rivière, attendre la décrue. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/3785/tete-allegre-sofaia-circular-trail.pdf",
+"dep": [
+16.27681,
+-61.71683,
+275
+],
+"top": [
+16.27685,
+-61.75593,
+754
+],
+"far": [
+16.27486,
+-61.75708,
+713
+]
+},
+{
+"id": 10415,
+"nom": "Boucle de Desbordes",
+"depart": "Entrée de la forêt de Desbordes (début route forestière).",
+"duree_h": 2.5,
+"km": 5.7,
+"denivele": 150,
+"alt_max": 336,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Patrimoine culturel et bâti"
+],
+"impraticable": false,
+"conseil": "Route forestière de Desbordes fermée au niveau de \"Bain à Colo\" suite à l'effondrement du pont fin 2022. L’accès ainsi que la baignade sont interdits à Bain à Colo (arrêté municipal n°2021.12.107 du 11.12.2021). Boucle de Desbordes et sentiers de randonnée adjacents en partie endommagés par glissements de terrain…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10415/boucle-de-desbordes.pdf",
+"dep": [
+16.15995,
+-61.64062,
+232
+],
+"top": [
+16.14749,
+-61.65138,
+336
+],
+"far": [
+16.14745,
+-61.65159,
+336
+]
+},
+{
+"id": 4818,
+"nom": "Boucle de Deville-Maisoncelle",
+"depart": "Au bord de la route RN6, à hauteur du pont sur la Ravine Deville.",
+"duree_h": 2.0,
+"km": 7.1,
+"denivele": 82,
+"alt_max": 36,
+"difficulte": "Très facile",
+"type_parcours": "Boucle",
+"themes": [
+"Paysage agricole",
+"Sentier de découverte"
+],
+"impraticable": false,
+"conseil": "Respectez les cultures. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parking non surveillé.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/4818/deville-maisoncelle-loop.pdf",
+"dep": [
+16.37751,
+-61.47881,
+6
+],
+"top": [
+16.38601,
+-61.46713,
+36
+],
+"far": [
+16.38812,
+-61.46378,
+27
+]
+},
+{
+"id": 17730,
+"nom": "Boucle de Petite-Terre",
+"depart": "plage principale sur l'ilet 'Terre de Bas'",
+"duree_h": 0.5,
+"km": 0.9,
+"denivele": 12,
+"alt_max": 10,
+"difficulte": "Très facile",
+"type_parcours": "Boucle",
+"themes": [
+"Littoral et falaise",
+"Patrimoine culturel et bâti",
+"Sentier de découverte"
+],
+"impraticable": false,
+"conseil": "Le littoral des îlets de Petite-Terre compte des sites de ponte de tortues marines. Merci de respecter les plages ! En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/17730/boucle-de-petite-terre.pdf",
+"dep": [
+16.17225,
+-61.10942,
+2
+],
+"top": [
+16.17075,
+-61.10936,
+10
+],
+"far": [
+16.17083,
+-61.10708,
+9
+]
+},
+{
+"id": 4756,
+"nom": "Boucle de Sofaïa / Trois Cornes",
+"depart": "Site des sources chaudes de Sofaïa",
+"duree_h": 2.0,
+"km": 3.2,
+"denivele": 179,
+"alt_max": 404,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Zone de détente",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Attention, traversées de rivière. L'itinéraire peut être dangereux en cas de pluie. Ne pas s'y engager s'il a plu la veille ou si le mauvais temps est annoncé. En cas de montée des eaux, ne pas tenter de traverser la rivière, attendre la décrue. --- En milieu naturel, la prudence et la vigilance doivent être…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/4756/sofaia-trois-cornes-circular-trail.pdf",
+"dep": [
+16.29125,
+-61.72815,
+340
+],
+"top": [
+16.28817,
+-61.73054,
+404
+],
+"far": [
+16.2858,
+-61.73144,
+385
+]
+},
+{
+"id": 1199,
+"nom": "Boucle de la Rivière Quiock",
+"depart": "Maison de la Forêt, Petit-Bourg",
+"duree_h": 5.0,
+"km": 7.1,
+"denivele": 276,
+"alt_max": 438,
+"difficulte": "Difficile",
+"type_parcours": "Boucle",
+"themes": [
+"Zone de détente",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Attention, traversées de rivière . L'itinéraire peut être dangereux en cas de pluie. Ne pas s'y engager s'il a plu la veille ou si le mauvais temps est annoncé. En cas de montée des eaux, ne pas tenter de traverser la rivière, attendre la décrue. --- Etre vigilant dans les déplacements/traversées sur la route RD23 :…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1199/quiock-river-circular-trail.pdf",
+"dep": [
+16.17524,
+-61.69485,
+258
+],
+"top": [
+16.18021,
+-61.71666,
+438
+],
+"far": [
+16.18111,
+-61.71767,
+420
+]
+},
+{
+"id": 2508,
+"nom": "Boucle des Etangs",
+"depart": "Parking des Etangs, Capesterre-Belle-Eau",
+"duree_h": 6.0,
+"km": 7.3,
+"denivele": 497,
+"alt_max": 781,
+"difficulte": "Difficile",
+"type_parcours": "Boucle",
+"themes": [
+"Géologie",
+"Etang et zone humide"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parking non surveillé.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/2508/etangs-circular-trail.pdf",
+"dep": [
+16.02985,
+-61.62866,
+429
+],
+"top": [
+16.02326,
+-61.64179,
+781
+],
+"far": [
+16.02381,
+-61.64339,
+773
+]
+},
+{
+"id": 3375,
+"nom": "Boucle du Morne Léger",
+"depart": "Col des Mamelles, en face du départ de la Mamelle Pigeon",
+"duree_h": 4.0,
+"km": 7.1,
+"denivele": 244,
+"alt_max": 632,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Refuge"
+],
+"impraticable": false,
+"conseil": "Etre vigilant dans les déplacements et les traversées sur la route RD23 : important trafic routier. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/3375/loop-morne-leger.pdf",
+"dep": [
+16.18144,
+-61.73605,
+594
+],
+"top": [
+16.18931,
+-61.72573,
+632
+],
+"far": [
+16.19163,
+-61.70567,
+418
+]
+},
+{
+"id": 5969,
+"nom": "Boucle du Nord Grande-Terre",
+"depart": "Port-Louis, site de Beauport.",
+"duree_h": 72.0,
+"km": 37.7,
+"denivele": 517,
+"alt_max": 85,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Géologie",
+"Boucle du nord Grande-Terre"
+],
+"impraticable": false,
+"conseil": "Veillez à respecter la signalisation et l'environnement ! Se reporter aux recommandations spécifiques de chaque étape. Nouveauté Mars 2022 : la CANGT a mis en place une application dédiée concernant la Boucle. Des QR-codes sur certains points d'interêt du parcours donnent des contenus complémentaires, multimédia et…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/5969/north-of-grande-terre-loop.pdf",
+"dep": [
+16.41632,
+-61.51453,
+13
+],
+"top": [
+16.50972,
+-61.46817,
+85
+],
+"far": [
+16.46754,
+-61.41073,
+62
+]
+},
+{
+"id": 4872,
+"nom": "Boucle du moulin de Poyen",
+"depart": "Petit-Canal, gare de Poyen (petit train).",
+"duree_h": 1.0,
+"km": 2.1,
+"denivele": 27,
+"alt_max": 22,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Paysage agricole",
+"Patrimoine culturel et bâti",
+"Sentier de découverte",
+"Boucle du nord Grande-Terre"
+],
+"impraticable": false,
+"conseil": "01/09/2026 : l'accès aux vestiges du moulin de Poyen à Petit-Canal est interdit ; en raison des intempéries, de nombreuses chutes d’arbres ont été recensées sur le site. Pour votre sécurité, l’accès est interdit au niveau des vestiges jusqu’à nouvel ordre. Merci de respecter le balisage de sécurité en place. NB: le…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/4872/moulin-de-poyen-loop.pdf",
+"dep": [
+16.40083,
+-61.49215,
+9
+],
+"top": [
+16.407,
+-61.49173,
+22
+],
+"far": [
+16.40854,
+-61.49277,
+20
+]
+},
+{
+"id": 2752,
+"nom": "Cascade aux Ecrevisses",
+"depart": "parking de la Cascade aux Ecrevisses",
+"duree_h": 0.5,
+"km": 0.4,
+"denivele": 6,
+"alt_max": 187,
+"difficulte": "Très facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Zone de détente",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Attention, en cas de montée des eaux, ne pas tenter de traverser la rivière, attendre la décrue. Etre vigilant dans les déplacements/traversées sur la route RD23 : important trafic routier. Le site ne dispose pas de poubelles : merci d'avoir un comportement citoyen et de rapporter vos déchets avec vous. --- En milieu…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/2752/cascade-aux-ecrevisses.pdf",
+"dep": [
+16.17968,
+-61.68011,
+185
+],
+"top": [
+16.17833,
+-61.68133,
+187
+],
+"far": [
+16.17833,
+-61.68133,
+187
+]
+},
+{
+"id": 2383,
+"nom": "Cascade de la Ravine Paradis",
+"depart": "Vallée de la Grande Rivière, Vieux-Habitants",
+"duree_h": 1.5,
+"km": 5.1,
+"denivele": 134,
+"alt_max": 297,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Paysage agricole",
+"Rivière et cascade",
+"La Route de l'Esclave"
+],
+"impraticable": false,
+"conseil": "Etre vigilant, suivre le balisage de couleur jaune sur les rives. --- Attention, traversées de rivière . L'itinéraire peut être dangereux en cas de pluie. Ne pas s'y engager s'il a plu la veille ou si le mauvais temps est annoncé. En cas de montée des eaux, ne pas tenter de traverser la rivière, attendre la décrue.…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/2383/ravine-paradis-waterfall.pdf",
+"dep": [
+16.07185,
+-61.72948,
+197
+],
+"top": [
+16.08899,
+-61.72127,
+297
+],
+"far": [
+16.0896,
+-61.72169,
+285
+]
+},
+{
+"id": 805,
+"nom": "Chute du Galion",
+"depart": "Bains Jaunes, Saint-Claude",
+"duree_h": 2.5,
+"km": 3.9,
+"denivele": 208,
+"alt_max": 983,
+"difficulte": "Moyen",
+"type_parcours": "Aller-retour",
+"themes": [
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Attention, traversées de rivière . L'itinéraire peut être dangereux en cas de pluie. Ne pas s'y engager s'il a plu la veille ou si le mauvais temps est annoncé. En cas de montée des eaux, ne pas tenter de traverser la rivière, attendre la décrue. --- En milieu naturel, la prudence et la vigilance doivent être…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/805/galion-river-waterfall.pdf",
+"dep": [
+16.03449,
+-61.67013,
+953
+],
+"top": [
+16.0338,
+-61.66731,
+983
+],
+"far": [
+16.03009,
+-61.66247,
+835
+]
+},
+{
+"id": 1576,
+"nom": "Chutes Moreau",
+"depart": "Parking Moreau (terminus de la route forestière), Goyave",
+"duree_h": 4.0,
+"km": 6.0,
+"denivele": 313,
+"alt_max": 523,
+"difficulte": "Moyen",
+"type_parcours": "Aller-retour",
+"themes": [
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "La randonnée en forêt reste interdite ; cf. arrêté municipal n°2019/182/PM du 26.03.2019 interdisant la fréquentation et la baignade sur le site des Chutes Moreau. --- Attention, traversées de rivière . L'itinéraire peut être dangereux en cas de pluie. Ne pas s'y engager s'il a plu la veille ou si le mauvais temps…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1576/moreau-waterfalls.pdf",
+"dep": [
+16.11618,
+-61.62824,
+256
+],
+"top": [
+16.10642,
+-61.65297,
+523
+],
+"far": [
+16.10642,
+-61.65297,
+523
+]
+},
+{
+"id": 22466,
+"nom": "Crêtes de Village - Dupuy",
+"depart": "Bouillante, route de Village, section Dupuy.",
+"duree_h": 3.0,
+"km": 3.5,
+"denivele": 602,
+"alt_max": 1083,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Géologie"
+],
+"impraticable": false,
+"conseil": "Partir tôt le matin par beau temps. Le lever du soleil au Piton est magnifique. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir !…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/22466/village-crests-dupuy.pdf",
+"dep": [
+16.11326,
+-61.74264,
+607
+],
+"top": [
+16.13524,
+-61.72413,
+1083
+],
+"far": [
+16.13523,
+-61.7241,
+1082
+]
+},
+{
+"id": 5963,
+"nom": "D'Anse Laborde à Porte d'Enfer (BNGT 2)",
+"depart": "Anse-Bertrand, plage de l'Anse Laborde",
+"duree_h": 5.0,
+"km": 12.8,
+"denivele": 273,
+"alt_max": 85,
+"difficulte": "Facile",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Sentier de découverte",
+"Géologie",
+"Boucle du nord Grande-Terre"
+],
+"impraticable": false,
+"conseil": "Etre vigilant dans les déplacements/traversées sur la route (trafic routier). Ne pas s'approcher du bord des falaises : risques d'effondrement. NB : attention, beaucoup d'algues sargasses dans le lagon de la Porte d'Enfer. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/5963/from-anse-laborde-to-porte-denfer-2nd-stage.pdf",
+"dep": [
+16.48346,
+-61.5016,
+11
+],
+"top": [
+16.50972,
+-61.46817,
+85
+],
+"far": [
+16.48824,
+-61.44212,
+31
+]
+},
+{
+"id": 11675,
+"nom": "D'Anse à l'Eau à Anse Montal",
+"depart": "Anse à l'Eau, Saint-François.",
+"duree_h": 5.0,
+"km": 9.0,
+"denivele": 193,
+"alt_max": 53,
+"difficulte": "Difficile",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "NB : circuit linéaire, prévoir avant de partir de déposer un véhicule à l'arrivée pour le retour. Attention, passage dangereux en bord de falaise (Anse Gros Morne). En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/11675/from-anse-a-leau-to-anse-montal.pdf",
+"dep": [
+16.30711,
+-61.26745,
+12
+],
+"top": [
+16.3167,
+-61.28272,
+53
+],
+"far": [
+16.33188,
+-61.32491,
+3
+]
+},
+{
+"id": 11591,
+"nom": "D'Anse à la Baie à Anse à l'Eau",
+"depart": "Anse à la Baie (Baie Olive), Saint-François.",
+"duree_h": 3.0,
+"km": 4.7,
+"denivele": 38,
+"alt_max": 18,
+"difficulte": "Très facile",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Patrimoine culturel et bâti"
+],
+"impraticable": false,
+"conseil": "NB : circuit linéaire, prévoir avant de partir de déposer un véhicule à l'arrivée (à l'Anse à l'Eau) pour votre retour. Ne pas oublier de prendre de quoi se protéger du soleil, il y a très peu d'ombre sur ce sentier. Attention le balisage jaune est sommaire, mais on ne peut pas se perdre : il faut longer le littoral…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/11591/from-anse-a-la-baie-to-a-anse-a-leau.pdf",
+"dep": [
+16.27765,
+-61.24837,
+11
+],
+"top": [
+16.27914,
+-61.24816,
+18
+],
+"far": [
+16.30711,
+-61.26745,
+12
+]
+},
+{
+"id": 17645,
+"nom": "D'Anse à la Gourde à Baie Olive",
+"depart": "Anse à la Gourde, Saint-François.",
+"duree_h": 2.0,
+"km": 4.9,
+"denivele": 89,
+"alt_max": 29,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Patrimoine culturel et bâti",
+"Sentier de découverte"
+],
+"impraticable": false,
+"conseil": "NB : circuit linéaire, prévoir avant de partir de déposer un véhicule à l'arrivée pour le retour. --- En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/17645/danse-a-la-gourde-a-baie-olive.pdf",
+"dep": [
+16.25793,
+-61.21354,
+2
+],
+"top": [
+16.26322,
+-61.22229,
+29
+],
+"far": [
+16.27765,
+-61.24837,
+17
+]
+},
+{
+"id": 16727,
+"nom": "De Bois Baron à Anse Maurice",
+"depart": "Aire de décollage des parapentes à Bois Baron, Le Moule.",
+"duree_h": 4.0,
+"km": 5.2,
+"denivele": 145,
+"alt_max": 85,
+"difficulte": "Difficile",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Boucle du nord Grande-Terre",
+"La Route de l'Esclave"
+],
+"impraticable": false,
+"conseil": "NB : circuit linéaire, prévoir avant de partir de déposer un véhicule à l'arrivée pour votre retour. Il est fortement recommandé d'être en bonne forme physique et d'être accompagné par un professionnel ou une personne connaissant bien le chemin. Attention aux personnes qui ont le vertige. Parcours à éviter. En milieu…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/16727/from-bois-baron-to-anse-maurice.pdf",
+"dep": [
+16.357,
+-61.39088,
+36
+],
+"top": [
+16.36377,
+-61.39466,
+85
+],
+"far": [
+16.39475,
+-61.40627,
+8
+]
+},
+{
+"id": 10972,
+"nom": "De Petit Havre à Anse à Saint",
+"depart": "Parking de la plage des Salines, Gosier.",
+"duree_h": 2.0,
+"km": 3.6,
+"denivele": 146,
+"alt_max": 61,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise"
+],
+"impraticable": false,
+"conseil": "NB : circuit linéaire, prévoir avant de partir de déposer un véhicule à l'arrivée (à Anse à Saint) pour le retour. --- Chaussures fermées indispensables. Minimum 1,5 L d’eau par personne (aller simple). De quoi grignoter et … maillot de bain ! Attention, parkings et baignade non surveillés.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10972/from-petit-havre-to-anse-a-saint.pdf",
+"dep": [
+16.20695,
+-61.44278,
+2
+],
+"top": [
+16.20991,
+-61.43285,
+61
+],
+"far": [
+16.21139,
+-61.4184,
+2
+]
+},
+{
+"id": 5961,
+"nom": "De Port-Louis à Anse Laborde (BNGT 1)",
+"depart": "Port-Louis, site de Beauport",
+"duree_h": 5.0,
+"km": 13.2,
+"denivele": 69,
+"alt_max": 17,
+"difficulte": "Facile",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Patrimoine culturel et bâti",
+"Boucle du nord Grande-Terre",
+"Etang et zone humide",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "Etre vigilant dans les déplacements/traversées sur la route (trafic routier). Le littoral du nord Grande Terre compte des sites de ponte de tortues marines. Merci de respecter les plages ! En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/5961/from-port-louis-to-anse-laborde-1st-stage.pdf",
+"dep": [
+16.41632,
+-61.51453,
+13
+],
+"top": [
+16.47179,
+-61.50955,
+17
+],
+"far": [
+16.48346,
+-61.5016,
+5
+]
+},
+{
+"id": 11227,
+"nom": "Des Trois Pointes à Pointe Plate",
+"depart": "site des Trois Pointes, littoral de Vieux-Fort.",
+"duree_h": 1.0,
+"km": 1.9,
+"denivele": 77,
+"alt_max": 46,
+"difficulte": "Facile",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Patrimoine culturel et bâti",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "NB : circuit linéaire, prévoir avant de partir de déposer un véhicule à l'arrivée pour le retour. --- En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/11227/from-trois-pointes-to-pointe-plate.pdf",
+"dep": [
+15.95506,
+-61.709,
+13
+],
+"top": [
+15.95002,
+-61.70503,
+46
+],
+"far": [
+15.94687,
+-61.69993,
+3
+]
+},
+{
+"id": 897,
+"nom": "Grand Etang",
+"depart": "Parking des Etangs, Capesterre-Belle-Eau",
+"duree_h": 1.5,
+"km": 2.3,
+"denivele": 94,
+"alt_max": 443,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Sentier de découverte",
+"Géologie",
+"Etang et zone humide"
+],
+"impraticable": false,
+"conseil": "A partir du 12 octobre 2026, des travaux de construction d'un carbet pédagogique vont se dérouler aux abords du Grand Etang. La durée des travaux sera de 3 mois environ. Merci de respecter le balisage de sécurité en place. Merci pour votre compréhension ! --- Selon le régime des précipitations, le niveau du…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/897/grand-etang.pdf",
+"dep": [
+16.02985,
+-61.62866,
+429
+],
+"top": [
+16.02572,
+-61.62754,
+443
+],
+"far": [
+16.0258,
+-61.62637,
+417
+]
+},
+{
+"id": 1553,
+"nom": "Grande Découverte",
+"depart": "Maison forestière de Matouba, Saint-Claude",
+"duree_h": 4.0,
+"km": 7.5,
+"denivele": 578,
+"alt_max": 1248,
+"difficulte": "Difficile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Géologie"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Se conformer aux informations relatives à la qualité des eaux de baignade affichées sur…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1553/grande-decouverte.pdf",
+"dep": [
+16.04669,
+-61.69183,
+681
+],
+"top": [
+16.0591,
+-61.6713,
+1248
+],
+"far": [
+16.05934,
+-61.66928,
+1199
+]
+},
+{
+"id": 3194,
+"nom": "Grosse Corde (bassin Paradiz)",
+"depart": "Parking cascade Paradise",
+"duree_h": 0.75,
+"km": 0.5,
+"denivele": 47,
+"alt_max": 568,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Zone de détente",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Site actuellement interdit. Arrêté municipal de Capesterre Belle-Eau n°22/104 du 20.07.2022 : en raison du risque de glissement de terrain sur le secteur \"Karukera\", les accès et baignade en contrebas pour les sites Grosse Corde ouest (bain chaud) et Grosse Corde Est (Paradise) sont interdits. --- Attention,…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/3194/grosse-corde-river-waterfall.pdf",
+"dep": [
+16.03925,
+-61.63759,
+568
+],
+"top": [
+16.03925,
+-61.63759,
+568
+],
+"far": [
+16.0388,
+-61.63556,
+521
+]
+},
+{
+"id": 10466,
+"nom": "Grosse Corde (ouest)",
+"depart": "Juste avant le pont sur la rivière Grosse Corde.",
+"duree_h": 0.5,
+"km": 0.5,
+"denivele": 12,
+"alt_max": 591,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Zone de détente",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Site actuellement interdit. Arrêté municipal de Capesterre Belle-Eau n°22/104 du 20.07.2022 : en raison du risque de glissement de terrain sur le secteur \"Karukera\", les accès et baignade en contrebas pour les sites Grosse Corde ouest (bain chaud) et Grosse Corde Est (Paradise) sont interdits. --- Attention,…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10466/grosse-corde-west.pdf",
+"dep": [
+16.03708,
+-61.63861,
+579
+],
+"top": [
+16.03647,
+-61.64062,
+591
+],
+"far": [
+16.03639,
+-61.64068,
+591
+]
+},
+{
+"id": 2506,
+"nom": "La Soufrière",
+"depart": "Bains Jaunes, Saint-Claude",
+"duree_h": 4.5,
+"km": 6.0,
+"denivele": 510,
+"alt_max": 1459,
+"difficulte": "Difficile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Sentier de découverte",
+"Géologie"
+],
+"impraticable": false,
+"conseil": "09/10/2026 : dans le secteur de la Soufrière, début des travaux de rénovation des équipements en bois (platelages, escaliers et rampes) sur les sentiers de randonnée, Chemin des Dames et Col de l'Echelle. Merci au public de respecter consignes et signalisation en place durant la durée des travaux. Merci pour votre…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/2506/la-soufriere.pdf",
+"dep": [
+16.03449,
+-61.67013,
+953
+],
+"top": [
+16.04503,
+-61.66375,
+1459
+],
+"far": [
+16.04616,
+-61.66343,
+1398
+]
+},
+{
+"id": 2502,
+"nom": "La Soufrière par Carmichaël",
+"depart": "Maison forestière de Matouba, Saint-Claude",
+"duree_h": 6.0,
+"km": 12.2,
+"denivele": 934,
+"alt_max": 1459,
+"difficulte": "Difficile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Géologie"
+],
+"impraticable": false,
+"conseil": "22/07/2026 : nouvel arrêté préfectoral n°2026-0013/CAB/SIDPC du 22 juillet 2026 , modifiant l'arrêté n°2024-019/CAB-SIDPC du 10 juillet 2024, instituant un accès réglementé au sommet du volcan de la Soufrière, ceci en raison de l'augmentation de l’activité volcanique depuis début 2018, qui se traduit notamment par…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/2502/la-soufriere-from-carmichael.pdf",
+"dep": [
+16.04669,
+-61.69183,
+681
+],
+"top": [
+16.04503,
+-61.66375,
+1459
+],
+"far": [
+16.04932,
+-61.66166,
+1348
+]
+},
+{
+"id": 1573,
+"nom": "La Soufrière par l'Echelle",
+"depart": "Bains Jaunes, Saint-Claude",
+"duree_h": 5.0,
+"km": 8.2,
+"denivele": 712,
+"alt_max": 1459,
+"difficulte": "Difficile",
+"type_parcours": "Boucle",
+"themes": [
+"Géologie"
+],
+"impraticable": false,
+"conseil": "09/10/2026 : dans le secteur de la Soufrière, début des travaux de rénovation des équipements en bois (platelages, escaliers et rampes) sur les sentiers de randonnée, Chemin des Dames et Col de l'Echelle. Merci au public de respecter consignes et signalisation en place durant la durée des travaux. Merci pour votre…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1573/la-soufriere-from-lechelle.pdf",
+"dep": [
+16.03449,
+-61.67013,
+953
+],
+"top": [
+16.04503,
+-61.66375,
+1459
+],
+"far": [
+16.04719,
+-61.66242,
+1331
+]
+},
+{
+"id": 11718,
+"nom": "Liaison 3ème - 2ème Chute du Carbet",
+"depart": "Carrefour sentier à côté du carbet proche de la 3ème Chute",
+"duree_h": 3.0,
+"km": 2.0,
+"denivele": 244,
+"alt_max": 654,
+"difficulte": "Difficile",
+"type_parcours": "Aller simple",
+"themes": [
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "NB : circuit linéaire, prévoir avant de partir de déposer un véhicule pour le retour (par exemple à l'aire d'accueil de la 2ème Chute du Carbet. Sinon tout faire en aller/retour à pied (doubler les temps de randonnée indiqués en ce cas)). Attention, 2 traversées de rivière . L'itinéraire peut être dangereux en cas de…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/11718/link-from-3rd-carbet-fall-to-2nd-carbet-fall.pdf",
+"dep": [
+16.04611,
+-61.62513,
+415
+],
+"top": [
+16.04451,
+-61.64164,
+654
+],
+"far": [
+16.04429,
+-61.64207,
+654
+]
+},
+{
+"id": 10068,
+"nom": "Littoral Vieux-Bourg / Babin",
+"depart": "port de Vieux-Bourg, Morne-à-l'Eau.",
+"duree_h": 2.5,
+"km": 5.0,
+"denivele": 54,
+"alt_max": 10,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Littoral et falaise",
+"Boucle du nord Grande-Terre",
+"Etang et zone humide",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parking non surveillé.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10068/vieux-bourg-coast-babin.pdf",
+"dep": [
+16.34226,
+-61.51056,
+4
+],
+"top": [
+16.3428,
+-61.51625,
+10
+],
+"far": [
+16.34088,
+-61.5261,
+2
+]
+},
+{
+"id": 5116,
+"nom": "Littoral de Deshaies",
+"depart": "Deshaies, dans le bourg : au bas de Gros Morne (à côté du cimetière).",
+"duree_h": 2.5,
+"km": 5.8,
+"denivele": 197,
+"alt_max": 205,
+"difficulte": "Facile",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Patrimoine culturel et bâti",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "2025 : enclos de re-végétalisation au niveau de la plage de Rifflet ; merci de respecter la végétation. Cette opération, menée dans le cadre du programme \"BESTLIFE2030\", a pour objectif de financer des projets en faveur de la biodiversité dans les outre-mer européens. 2022 : passage interdit au niveau du bas de…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/5116/deshaies-coastline.pdf",
+"dep": [
+16.30968,
+-61.79442,
+37
+],
+"top": [
+16.31336,
+-61.79812,
+205
+],
+"far": [
+16.34067,
+-61.77868,
+4
+]
+},
+{
+"id": 11768,
+"nom": "Littoral de Sainte-Anne (Bois Jolan)",
+"depart": "Anse Belley, Saint-Anne.",
+"duree_h": 3.0,
+"km": 10.9,
+"denivele": 51,
+"alt_max": 11,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Littoral et falaise",
+"Etang et zone humide",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "Se garer sans gêner les usagers des lieux. Prendre de l'eau. Ne touchez pas les plantes que vous ne connaissez pas. Attention, le pont peut être immergé par marrée haute et le second demande un peu de dextérité. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/11768/sainte-anne-coast-bois-jolan.pdf",
+"dep": [
+16.23234,
+-61.37011,
+0
+],
+"top": [
+16.24083,
+-61.34137,
+11
+],
+"far": [
+16.24126,
+-61.32428,
+7
+]
+},
+{
+"id": 11525,
+"nom": "Littoral de Sainte-Anne (Fonds Thézan)",
+"depart": "Anse à Saint, entre Gosier et Sainte-Anne",
+"duree_h": 2.5,
+"km": 5.0,
+"denivele": 141,
+"alt_max": 25,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Littoral et falaise",
+"Etang et zone humide"
+],
+"impraticable": false,
+"conseil": "Ne pas oublier de se protéger contre le soleil. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : baignade non surveillée.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/11525/sainte-anne-coast-fonds-thezan.pdf",
+"dep": [
+16.21139,
+-61.4184,
+1
+],
+"top": [
+16.21233,
+-61.41241,
+25
+],
+"far": [
+16.21685,
+-61.40595,
+6
+]
+},
+{
+"id": 4754,
+"nom": "Littoral de Sainte-Rose",
+"depart": "Sainte-Rose, plage des Amandiers.",
+"duree_h": 2.0,
+"km": 4.4,
+"denivele": 28,
+"alt_max": 19,
+"difficulte": "Facile",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Patrimoine culturel et bâti",
+"Etang et zone humide",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "05/05/2025 : affaissement majeur du sentier littoral, au niveau d'Anse des iles. Un balisage temporaire a été installé. La plus grande prudence est recommandée. --- Le littoral du nord Basse Terre compte des sites de ponte de tortues marines. Merci de respecter les plages ! En milieu naturel, la prudence et la…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/4754/sainte-rose-coastline.pdf",
+"dep": [
+16.35179,
+-61.7249,
+14
+],
+"top": [
+16.35262,
+-61.72521,
+19
+],
+"far": [
+16.35352,
+-61.75286,
+7
+]
+},
+{
+"id": 11388,
+"nom": "Littoral du Gosier (Grand Baie)",
+"depart": "Rue du Fort Fleur d'Épée, Le Gosier.",
+"duree_h": 1.5,
+"km": 3.3,
+"denivele": 75,
+"alt_max": 40,
+"difficulte": "Très facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Littoral et falaise",
+"Patrimoine culturel et bâti",
+"La Route de l'Esclave"
+],
+"impraticable": false,
+"conseil": "Être de retour avant 17h30, heure de fermeture du parking du Fort Fleur d'épée. Faire attention en descendant les escaliers. Faire attention en empruntant les ponts en bois qui sont très usagés. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/11388/gosier-coast-grand-baie.pdf",
+"dep": [
+16.21512,
+-61.51558,
+6
+],
+"top": [
+16.21649,
+-61.51407,
+40
+],
+"far": [
+16.20972,
+-61.50777,
+1
+]
+},
+{
+"id": 15978,
+"nom": "Mamalier",
+"depart": "Boulevard des Habissois souverains, dans le bourg de Vieux-Habitants (après le cimetière)",
+"duree_h": 1.5,
+"km": 2.4,
+"denivele": 7,
+"alt_max": 4,
+"difficulte": "Facile",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Etang et zone humide"
+],
+"impraticable": false,
+"conseil": "Déconseillé suite à la tempête Fiona 09.2022. Impossible de passer le bras principal de la Grande Rivière des Vieux-Habitants au niveau de l'embouchure. --- Attention, le parcours comporte plusieurs traversées de rivières : prudence en cas de mauvais temps. Si le courant est trop important, rebrousser chemin. En…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/15978/mamalier.pdf",
+"dep": [
+16.05946,
+-61.76853,
+4
+],
+"top": [
+16.05946,
+-61.76853,
+4
+],
+"far": [
+16.07773,
+-61.76853,
+1
+]
+},
+{
+"id": 1201,
+"nom": "Mamelle de Petit-Bourg",
+"depart": "A proximité du Col des Mamelles, Petit-Bourg",
+"duree_h": 1.5,
+"km": 2.5,
+"denivele": 161,
+"alt_max": 713,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Géologie"
+],
+"impraticable": false,
+"conseil": "Etre vigilant dans les déplacements et les traversées sur la route RD23 : important trafic routier. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1201/mamelle-de-petit-bourg.pdf",
+"dep": [
+16.17833,
+-61.73179,
+569
+],
+"top": [
+16.17761,
+-61.72684,
+713
+],
+"far": [
+16.17765,
+-61.72672,
+711
+]
+},
+{
+"id": 1196,
+"nom": "Mamelle de Pigeon",
+"depart": "Col des Mamelles, Petit-Bourg",
+"duree_h": 1.75,
+"km": 2.1,
+"denivele": 161,
+"alt_max": 759,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Géologie"
+],
+"impraticable": false,
+"conseil": "Etre vigilant dans les déplacements et les traversées sur la route RD23 : important trafic routier. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1196/mamelle-de-pigeon.pdf",
+"dep": [
+16.18148,
+-61.7365,
+614
+],
+"top": [
+16.17769,
+-61.73559,
+759
+],
+"far": [
+16.17714,
+-61.7341,
+704
+]
+},
+{
+"id": 69463,
+"nom": "Merwart",
+"depart": "Allée Merwart, Vernou, Petit-Bourg",
+"duree_h": 3.5,
+"km": 6.6,
+"denivele": 753,
+"alt_max": 979,
+"difficulte": "Difficile",
+"type_parcours": "Aller simple",
+"themes": [
+"Patrimoine culturel et bâti",
+"Refuge"
+],
+"impraticable": false,
+"conseil": "Ne pas partir après 13h sans un système d'éclairage. Faire appel à un Accompagnateur en Montagne si possible (contacts) . Ne pas toucher aux effets que pourriez trouver dans les abris de chasseurs. --- En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/69463/merwart.pdf",
+"dep": [
+16.16664,
+-61.66412,
+234
+],
+"top": [
+16.11937,
+-61.6856,
+979
+],
+"far": [
+16.11937,
+-61.6856,
+979
+]
+},
+{
+"id": 3487,
+"nom": "Monts Caraïbes",
+"depart": "Réservoir d'eau, Vieux-Fort.",
+"duree_h": 5.0,
+"km": 7.5,
+"denivele": 645,
+"alt_max": 683,
+"difficulte": "Difficile",
+"type_parcours": "Boucle",
+"themes": [
+"Géologie"
+],
+"impraticable": false,
+"conseil": "07/02/2024 : suivre les déviations mises en place sur le terrain (suivre le nouveau balisage ONF), qui permettent la réouverture du sentier, suite aux tempêtes d’octobre 2023 . --- En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels.…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/3487/monts-caraibes.pdf",
+"dep": [
+15.9568,
+-61.70061,
+182
+],
+"top": [
+15.97236,
+-61.69039,
+683
+],
+"far": [
+15.97505,
+-61.68653,
+585
+]
+},
+{
+"id": 23151,
+"nom": "Morne Cadet / St Jean Bosco",
+"depart": "Route du Houelmont, au panneau ONF prendre à gauche. Le départ de la trace est 10m en contrebas.",
+"duree_h": 3.0,
+"km": 4.2,
+"denivele": 387,
+"alt_max": 676,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Géologie"
+],
+"impraticable": false,
+"conseil": "Sentier déconseillé : défaut d'entretien et dégâts suite au passage de la tempête Fiona 17.09.2022. --- Par temps pluvieux ou humide le niveau de cette randonnée se voit augmenter de moyen à difficile. Les pentes deviennent particulièrement boueuses et glissantes. Attention fort enherbement en sortie de forêt vers…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/23151/morne-cadet-st-jean-bosco.pdf",
+"dep": [
+15.97871,
+-61.70076,
+313
+],
+"top": [
+15.97666,
+-61.69203,
+676
+],
+"far": [
+15.9905,
+-61.70789,
+144
+]
+},
+{
+"id": 9044,
+"nom": "Morne Morel",
+"depart": "Baie du Marigot (à côté du restaurant).",
+"duree_h": 2.0,
+"km": 2.7,
+"denivele": 143,
+"alt_max": 126,
+"difficulte": "Très facile",
+"type_parcours": "Boucle",
+"themes": [
+"Littoral et falaise",
+"Patrimoine culturel et bâti"
+],
+"impraticable": false,
+"conseil": "Attention ! Bien suivre le balisage (de multiples sentiers secondaires sillonent la trace). Attention : parking et baignade non surveillés.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/9044/morne-morel.pdf",
+"dep": [
+15.87294,
+-61.5786,
+4
+],
+"top": [
+15.87585,
+-61.57282,
+126
+],
+"far": [
+15.87534,
+-61.57167,
+117
+]
+},
+{
+"id": 90296,
+"nom": "Parcours du patrimoine",
+"depart": "Baie-Mahault, rue du 6 mai 1802 (devant le centre culturel Gérard Lockel)",
+"duree_h": 1.5,
+"km": 4.6,
+"denivele": 46,
+"alt_max": 21,
+"difficulte": "Très facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Patrimoine culturel et bâti",
+"Sentier de découverte"
+],
+"impraticable": false,
+"conseil": "Etre vigilant dans les déplacements/traversées sur la route : important trafic routier. Attention : parkings non surveillés.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/90296/parcours-du-patrimoine.pdf",
+"dep": [
+16.26044,
+-61.58932,
+21
+],
+"top": [
+16.26044,
+-61.58932,
+21
+],
+"far": [
+16.27499,
+-61.58246,
+3
+]
+},
+{
+"id": 4653,
+"nom": "Piton Baille-Argent par Belle Hôtesse",
+"depart": "Pointe-Noire, parking au-dessus de \"Gommier\" et \"Trou Caverne\" (terminus route)",
+"duree_h": 6.0,
+"km": 9.2,
+"denivele": 696,
+"alt_max": 768,
+"difficulte": "Difficile",
+"type_parcours": "Aller simple",
+"themes": [
+"Refuge"
+],
+"impraticable": false,
+"conseil": "Info concernant le refuge de Belle Hotesse : ICI. --- En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parkings non…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/4653/piton-baille-argent-from-belle-hotesse.pdf",
+"dep": [
+16.25175,
+-61.77981,
+421
+],
+"top": [
+16.25851,
+-61.7677,
+768
+],
+"far": [
+16.2728,
+-61.75663,
+738
+]
+},
+{
+"id": 1203,
+"nom": "Piton de Bouillante par la Mamelle de Petit-Bourg",
+"depart": "A proximité du Col des Mamelles, Petit-Bourg",
+"duree_h": 6.5,
+"km": 11.1,
+"denivele": 964,
+"alt_max": 1067,
+"difficulte": "Difficile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Géologie"
+],
+"impraticable": false,
+"conseil": "Etre vigilant dans les déplacements et les traversées sur la route RD23 : important trafic routier. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1203/piton-de-bouillante-by-mamelle-de-petit-bourg.pdf",
+"dep": [
+16.17833,
+-61.73179,
+569
+],
+"top": [
+16.13524,
+-61.72413,
+1067
+],
+"far": [
+16.13524,
+-61.72413,
+1067
+]
+},
+{
+"id": 16704,
+"nom": "Pointe à Bacchus",
+"depart": "Lycée des Droits de l'Homme, Petit-Bourg.",
+"duree_h": 2.0,
+"km": 3.2,
+"denivele": 62,
+"alt_max": 36,
+"difficulte": "Très facile",
+"type_parcours": "Boucle",
+"themes": [
+"Paysage agricole",
+"Etang et zone humide"
+],
+"impraticable": false,
+"conseil": "Attention, balisage défaillant par endroits. Bien suivre la carte et l'itinéraire. Ne pas aller vers l’ancien platelage en mangrove. --- Respectez les cultures. Soyez à l'écoute vous pouvez croiser des VTTistes, des coureurs,... En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/16704/pointe-a-bacchus.pdf",
+"dep": [
+16.20212,
+-61.59005,
+36
+],
+"top": [
+16.20212,
+-61.59005,
+36
+],
+"far": [
+16.20505,
+-61.58399,
+8
+]
+},
+{
+"id": 15961,
+"nom": "Promenade de la Pointe à Lézard",
+"depart": "\"Falaise\", parking parcours sportif.",
+"duree_h": 2.0,
+"km": 3.6,
+"denivele": 198,
+"alt_max": 81,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Littoral et falaise"
+],
+"impraticable": false,
+"conseil": "Attention balisage défectueux, prendre vers la droite au départ. --- N'entamez pas de randonnée après 15h, en forêt la nuit tombe vite. Prenez garde au mancenillier à Anse Machette. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels.…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/15961/pointe-a-lezard-trail.pdf",
+"dep": [
+16.13941,
+-61.77358,
+81
+],
+"top": [
+16.13941,
+-61.77358,
+81
+],
+"far": [
+16.14844,
+-61.77482,
+9
+]
+},
+{
+"id": 67752,
+"nom": "Refuge de La Citerne depuis l'aire d'accueil Carbet",
+"depart": "Aire d'accueil des Chutes du Carbet",
+"duree_h": 1.5,
+"km": 1.2,
+"denivele": 258,
+"alt_max": 852,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Refuge"
+],
+"impraticable": false,
+"conseil": "Accès refuge : ok. Par contre la route en lacets en direction de \"L'Echelle\" est actuellement toujours interdite (éboulement depuis avril 2020). --- Ne partez pas après 15h, la nuit tombe très vite à certains moments de l'année. Bonne condition physique recommandée. Faites vous accompagner par un Accompagnateur en…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/67752/access-to-la-citerne-refuge.pdf",
+"dep": [
+16.04218,
+-61.63803,
+594
+],
+"top": [
+16.04135,
+-61.64826,
+852
+],
+"far": [
+16.04103,
+-61.64829,
+851
+]
+},
+{
+"id": 11035,
+"nom": "Roches Gravées de Plessis",
+"depart": "Sur le chemin des avocatiers, près de la route de St-Robert, à Baillif (suivre panneaux d'indication routier).",
+"duree_h": 0.75,
+"km": 0.7,
+"denivele": 61,
+"alt_max": 206,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Patrimoine culturel et bâti",
+"Sentier de découverte",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Attention, traversée de rivière. L'itinéraire peut être dangereux en cas de pluie. Ne pas s'y engager s'il a plu la veille ou si le mauvais temps est annoncé. En cas de montée des eaux, ne pas tenter de traverser la rivière, attendre la décrue. --- En milieu naturel, la prudence et la vigilance doivent être…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/11035/engraved-rocks-in-plessis.pdf",
+"dep": [
+16.0401,
+-61.73752,
+145
+],
+"top": [
+16.03835,
+-61.73644,
+206
+],
+"far": [
+16.03804,
+-61.73624,
+206
+]
+},
+{
+"id": 10470,
+"nom": "Route en lacets",
+"depart": "refuge de La Citerne, Capesterre-Belle-Eau.",
+"duree_h": 1.0,
+"km": 2.3,
+"denivele": 269,
+"alt_max": 1122,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Géologie",
+"Refuge"
+],
+"impraticable": false,
+"conseil": "Site actuellement interdit. Eboulements sur la trace entre la Citerne et le refuge ; arrêté municipal de Capesterre Belle-Eau n°2021-59 du 17.10.2021. NB : le tronçon entre le refuge et l'aire d’accueil du Carbet est ok. --- En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10470/hairpin-road.pdf",
+"dep": [
+16.04103,
+-61.64829,
+853
+],
+"top": [
+16.03561,
+-61.65623,
+1122
+],
+"far": [
+16.03561,
+-61.65623,
+1122
+]
+},
+{
+"id": 23012,
+"nom": "Route forestière de Davidon",
+"depart": "A l'arrière de l'INRAe, Prise D'Eau, Petit-Bourg.",
+"duree_h": 2.0,
+"km": 5.2,
+"denivele": 319,
+"alt_max": 409,
+"difficulte": "Facile",
+"type_parcours": "Aller simple",
+"themes": [],
+"impraticable": false,
+"conseil": "Ne pas partir après 15h. NB : circuit linéaire, prévoir avant de partir de déposer un véhicule à l'arrivée. Le parking est en priorité mis à disposition du personnel de l'INRA, se garer sans géner. NB : parking non surveillé.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/23012/davidon-forest-road.pdf",
+"dep": [
+16.20347,
+-61.66654,
+144
+],
+"top": [
+16.19163,
+-61.70567,
+409
+],
+"far": [
+16.19163,
+-61.70567,
+409
+]
+},
+{
+"id": 1551,
+"nom": "Saut d'eau Matouba",
+"depart": "Parking du Saut d'eau du Matouba, Saint-Claude",
+"duree_h": 1.5,
+"km": 0.8,
+"denivele": 25,
+"alt_max": 512,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Paysage agricole",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Site actuellement interdit. Arrêté municipal de Saint-Claude n°PM-17/11 du 13.03.2017 d’interdiction en vigueur. --- Attention, traversée de rivière. L'itinéraire peut être dangereux en cas de pluie. Ne pas s'y engager s'il a plu la veille ou si le mauvais temps est annoncé. En cas de montée des eaux, ne pas tenter…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1551/matouba-waterfall.pdf",
+"dep": [
+16.04637,
+-61.7056,
+492
+],
+"top": [
+16.04624,
+-61.70447,
+512
+],
+"far": [
+16.04611,
+-61.7043,
+512
+]
+},
+{
+"id": 9969,
+"nom": "Sentier Montana",
+"depart": "Au niveau de l’école de Baie-Mahault.",
+"duree_h": 1.5,
+"km": 4.0,
+"denivele": 90,
+"alt_max": 30,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Paysage agricole",
+"Patrimoine culturel et bâti",
+"Géologie"
+],
+"impraticable": false,
+"conseil": "Sentier majoritairement à découvert, penser à s'hydrater régulièrement. Passages glissants sur les cailloux, prévoir des chaussures de randonnée. Attention aux mancenilliers (sucs toxiques).",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/9969/montana-trail.pdf",
+"dep": [
+16.3306,
+-61.01688,
+19
+],
+"top": [
+16.33732,
+-61.01125,
+30
+],
+"far": [
+16.33528,
+-61.00335,
+17
+]
+},
+{
+"id": 11749,
+"nom": "Sentier d'interprétation Matouba",
+"depart": "Maison forestière de Matouba",
+"duree_h": 2.0,
+"km": 2.6,
+"denivele": 189,
+"alt_max": 868,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Sentier de découverte"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parking non surveillé.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/11749/matouba-educational-trail.pdf",
+"dep": [
+16.04669,
+-61.69183,
+681
+],
+"top": [
+16.05382,
+-61.68643,
+868
+],
+"far": [
+16.05382,
+-61.68643,
+868
+]
+},
+{
+"id": 4896,
+"nom": "Sentier de Beautiran",
+"depart": "Dans le bourg de Petit-Canal, départ en bas de l'escalier des \"marches des esclaves\".",
+"duree_h": 4.0,
+"km": 11.5,
+"denivele": 89,
+"alt_max": 22,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Paysage agricole",
+"Patrimoine culturel et bâti",
+"Boucle du nord Grande-Terre",
+"La Route de l'Esclave"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parking non surveillé.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/4896/sentier-de-beautiran.pdf",
+"dep": [
+16.379,
+-61.49299,
+6
+],
+"top": [
+16.38681,
+-61.48641,
+22
+],
+"far": [
+16.39862,
+-61.49145,
+9
+]
+},
+{
+"id": 17755,
+"nom": "Sentier de Gaschet",
+"depart": "Au niveau du panneau de présentation du site.",
+"duree_h": 0.5,
+"km": 1.7,
+"denivele": 11,
+"alt_max": 15,
+"difficulte": "Très facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Paysage agricole",
+"Sentier de découverte",
+"Etang et zone humide",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "Baignade interdite. Site faisant l'objet d'un arrêté de réserve de chasse et de faune sauvage. Merci de respecter la signalétique rappelant la réglementation en vigueur sur le site. NB : parking non surveillé.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/17755/gaschet-path.pdf",
+"dep": [
+16.42243,
+-61.48345,
+12
+],
+"top": [
+16.41962,
+-61.48394,
+15
+],
+"far": [
+16.41767,
+-61.48723,
+7
+]
+},
+{
+"id": 10138,
+"nom": "Sentier de Murat",
+"depart": "Habitation Murat",
+"duree_h": 3.0,
+"km": 8.9,
+"denivele": 153,
+"alt_max": 113,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Patrimoine culturel et bâti",
+"Etang et zone humide",
+"La Route de l'Esclave"
+],
+"impraticable": false,
+"conseil": "En cas de forte pluie, l'accès à la Coulée Ouliée peut s'avérer dangereux : rapide montée des eaux de la ravine, risque de glissade sur terrain boueux",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10138/murat-trail.pdf",
+"dep": [
+15.87736,
+-61.29895,
+10
+],
+"top": [
+15.89977,
+-61.28669,
+113
+],
+"far": [
+15.89911,
+-61.28391,
+87
+]
+},
+{
+"id": 9012,
+"nom": "Sentier de Vieux Fort (M.G.)",
+"depart": "Plage de l'Anse Canot.",
+"duree_h": 3.0,
+"km": 8.9,
+"denivele": 222,
+"alt_max": 141,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Paysage agricole",
+"Littoral et falaise",
+"Etang et zone humide"
+],
+"impraticable": false,
+"conseil": "Attention aux mancenilliers en bord de mer (sucs toxiques). Attention : parking et baignade non surveillés.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/9012/vieux-fort-trail.pdf",
+"dep": [
+15.9815,
+-61.30573,
+4
+],
+"top": [
+15.96991,
+-61.3008,
+141
+],
+"far": [
+15.97047,
+-61.31651,
+31
+]
+},
+{
+"id": 10041,
+"nom": "Sentier de l'îlet Macou",
+"depart": "ponton de l'ilet Macou",
+"duree_h": 0.5,
+"km": 0.6,
+"denivele": 0,
+"alt_max": 0,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Patrimoine culturel et bâti",
+"Sentier de découverte"
+],
+"impraticable": false,
+"conseil": "Le littoral de Macou compte des sites de ponte de tortues marines. Merci de respecter les plages ! En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10041/lilet-macou-trail.pdf",
+"dep": [
+16.34908,
+-61.52726,
+0
+],
+"top": [
+16.34908,
+-61.52726,
+0
+],
+"far": [
+16.35052,
+-61.52967,
+0
+]
+},
+{
+"id": 11379,
+"nom": "Sentier de la Grande Pointe",
+"depart": "La Coulisse, Anse Duquery, Trois-Rivières.",
+"duree_h": 3.0,
+"km": 2.7,
+"denivele": 77,
+"alt_max": 42,
+"difficulte": "Facile",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Patrimoine culturel et bâti",
+"Sentier de découverte",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "NB : circuit linéaire, prévoir avant de partir de déposer un véhicule à l'arrivée pour le retour. Faites vous accompagner par un Accompagnateur En Montagne pour profiter pleinement de ce site. Attention, traversée de rivière. L'itinéraire peut être dangereux en cas de pluie. Ne pas s'y engager s'il a plu la veille ou…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/11379/grande-pointe-path.pdf",
+"dep": [
+15.96963,
+-61.63075,
+18
+],
+"top": [
+15.97875,
+-61.61985,
+42
+],
+"far": [
+15.97907,
+-61.61935,
+39
+]
+},
+{
+"id": 1321,
+"nom": "Sentier de la Maison de la Forêt",
+"depart": "Maison de la forêt, Petit-Bourg",
+"duree_h": 1.0,
+"km": 1.0,
+"denivele": 33,
+"alt_max": 268,
+"difficulte": "Très facile",
+"type_parcours": "Boucle",
+"themes": [
+"Sentier de découverte",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "Etre vigilant dans les déplacements/traversées sur la route RD23 : important trafic routier. Le site ne dispose pas de poubelles : merci d'avoir un comportement citoyen et de rapporter vos déchets avec vous. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1321/maison-de-la-foret-trail.pdf",
+"dep": [
+16.17547,
+-61.6936,
+240
+],
+"top": [
+16.17311,
+-61.69402,
+268
+],
+"far": [
+16.17296,
+-61.69318,
+263
+]
+},
+{
+"id": 9097,
+"nom": "Sentier de la Pointe des Châteaux",
+"depart": "Plage de l'Anse à la Gourde.",
+"duree_h": 3.0,
+"km": 10.9,
+"denivele": 129,
+"alt_max": 29,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Littoral et falaise",
+"Etang et zone humide"
+],
+"impraticable": false,
+"conseil": "Ne pas sortir des sentiers balisés, en particulier au niveau des salines. Les salines sont un espace naturel sensible de nidification d'espèces protégées. Pour respecter cet écosystème et permettre ainsi à tous d’en profiter, quelques règles s’imposent : - accès interdit aux berges de la Saline du 1er avril au 15…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/9097/pointe-des-chateaux-trail.pdf",
+"dep": [
+16.25793,
+-61.21353,
+3
+],
+"top": [
+16.2546,
+-61.20647,
+29
+],
+"far": [
+16.24495,
+-61.17394,
+23
+]
+},
+{
+"id": 16725,
+"nom": "Sentier de la Pointe des Châteaux (sud)",
+"depart": "Entrée de la D118 route de la Pointe des Châteaux",
+"duree_h": 3.0,
+"km": 10.0,
+"denivele": 83,
+"alt_max": 29,
+"difficulte": "Facile",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "NB : circuit linéaire, prévoir avant de partir de déposer un véhicule à l'arrivée pour le retour. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/16725/pointe-des-chateaux-trail-south.pdf",
+"dep": [
+16.25635,
+-61.25616,
+1
+],
+"top": [
+16.24439,
+-61.17488,
+29
+],
+"far": [
+16.24489,
+-61.17437,
+29
+]
+},
+{
+"id": 9107,
+"nom": "Sentier des Galeries",
+"depart": "Le long de la route de Capharnaüm.",
+"duree_h": 0.75,
+"km": 1.2,
+"denivele": 39,
+"alt_max": 46,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Littoral et falaise"
+],
+"impraticable": false,
+"conseil": "Passages glissants au bord des falaises. Prévoir des chaussures de randonnée. Ne pas emprunter le sentier avec de jeunes enfants. Attention aux mancenilliers (sucs toxiques). Attention : parking non surveillé.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/9107/galeries-trail.pdf",
+"dep": [
+15.90346,
+-61.20721,
+43
+],
+"top": [
+15.90401,
+-61.20635,
+46
+],
+"far": [
+15.9033,
+-61.20281,
+14
+]
+},
+{
+"id": 9024,
+"nom": "Sentier du Grand Nord",
+"depart": "100 m en contrebas du parking, s'engager à droite dans le sous-bois.",
+"duree_h": 2.0,
+"km": 1.9,
+"denivele": 151,
+"alt_max": 157,
+"difficulte": "Moyen",
+"type_parcours": "Boucle",
+"themes": [
+"Littoral et falaise",
+"Géologie"
+],
+"impraticable": false,
+"conseil": "Attention, descente abrupte. Ne pas emprunter le sentier en cas de mer agitée. Attention : parking non surveillé.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/9024/great-north-trail.pdf",
+"dep": [
+16.3124,
+-61.07462,
+157
+],
+"top": [
+16.3124,
+-61.07462,
+157
+],
+"far": [
+16.31146,
+-61.08147,
+42
+]
+},
+{
+"id": 15901,
+"nom": "Sentier du Moule - Bois Baron",
+"depart": "A coté de l'Anse la Baie, le Moule",
+"duree_h": 3.0,
+"km": 8.4,
+"denivele": 176,
+"alt_max": 66,
+"difficulte": "Moyen",
+"type_parcours": "Boucle",
+"themes": [
+"Littoral et falaise",
+"Boucle du nord Grande-Terre"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parkings non surveillés.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/15901/le-moule-bois-baron-trail.pdf",
+"dep": [
+16.33544,
+-61.3698,
+2
+],
+"top": [
+16.35637,
+-61.39241,
+66
+],
+"far": [
+16.35637,
+-61.39241,
+66
+]
+},
+{
+"id": 10709,
+"nom": "Sentier littoral de Saint-Félix",
+"depart": "Plage de la Saline",
+"duree_h": 2.5,
+"km": 7.5,
+"denivele": 76,
+"alt_max": 12,
+"difficulte": "Facile",
+"type_parcours": "Aller-retour",
+"themes": [
+"Littoral et falaise",
+"Etang et zone humide",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "Prévoir éventuellement un second véhicule au parking de la plage de Saint-Félix (anse Dumont) pour ceux qui ne voudraient pas faire l'aller-retour. Attention : parkings et baignade non surveillés.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10709/sentier-littoral-de-saint-felix.pdf",
+"dep": [
+16.20695,
+-61.44279,
+1
+],
+"top": [
+16.20171,
+-61.45234,
+12
+],
+"far": [
+16.19884,
+-61.46704,
+1
+]
+},
+{
+"id": 4967,
+"nom": "Solitude",
+"depart": "Deshaies, sommet du Morne Mazeau.",
+"duree_h": 2.5,
+"km": 6.5,
+"denivele": 39,
+"alt_max": 642,
+"difficulte": "Facile",
+"type_parcours": "Aller simple",
+"themes": [
+"Paysage agricole",
+"Patrimoine culturel et bâti"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parkings non surveillés.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/4967/solitude.pdf",
+"dep": [
+16.28837,
+-61.76528,
+613
+],
+"top": [
+16.28501,
+-61.75919,
+642
+],
+"far": [
+16.33073,
+-61.74465,
+146
+]
+},
+{
+"id": 17083,
+"nom": "Tour du Houëlmont",
+"depart": "Marina de Rivière Sens, Gourbeyre.",
+"duree_h": 2.5,
+"km": 5.6,
+"denivele": 336,
+"alt_max": 318,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Patrimoine culturel et bâti",
+"Géologie"
+],
+"impraticable": false,
+"conseil": "Mai 2020 : déviation mise en place par l'ONF suite à un éboulement ; bien suivre le nouveau balisage (côté Nord de la boucle). --- NB : entre le stade de Bisdary et le haut du lotissement de la marina de Rivière-Sens, présence d'une piste de descente VTT. --- Ne partez pas après 15h30. Prendre de l'eau, avoir un…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/17083/houelmont-tour.pdf",
+"dep": [
+15.98284,
+-61.71508,
+3
+],
+"top": [
+15.97898,
+-61.70048,
+318
+],
+"far": [
+15.97722,
+-61.70028,
+272
+]
+},
+{
+"id": 10461,
+"nom": "Trace Delgrès",
+"depart": "Aire de pique-nique de Beausoleil, Saint-Claude.",
+"duree_h": 3.5,
+"km": 5.7,
+"denivele": 380,
+"alt_max": 891,
+"difficulte": "Moyen",
+"type_parcours": "Aller-retour",
+"themes": [
+"Paysage agricole",
+"Patrimoine culturel et bâti",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parkings non surveillés.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10461/delgres-trace.pdf",
+"dep": [
+16.03122,
+-61.68069,
+758
+],
+"top": [
+16.04289,
+-61.68195,
+891
+],
+"far": [
+16.04525,
+-61.6864,
+831
+]
+},
+{
+"id": 67745,
+"nom": "Trace des Alizés nord",
+"depart": "Col des Mamelles, RD23 Route de la Traversée.",
+"duree_h": 7.0,
+"km": 14.1,
+"denivele": 932,
+"alt_max": 744,
+"difficulte": "Difficile",
+"type_parcours": "Aller simple",
+"themes": [
+"Refuge"
+],
+"impraticable": false,
+"conseil": "Penser à recourir aux services des guides accompagnateurs en montagne (contacts) . Penser à prendre de l'eau en quantité suffisante et de quoi vous alimenter. Prévoir un linge de rechange, la trace est souvent boueuse. Eau non potable aux refuges. NB : circuit linéaire, prévoir avant de partir de déposer un véhicule…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/67745/north-alizes-trail.pdf",
+"dep": [
+16.18144,
+-61.73605,
+594
+],
+"top": [
+16.26355,
+-61.75818,
+744
+],
+"far": [
+16.26355,
+-61.75818,
+744
+]
+},
+{
+"id": 4513,
+"nom": "Trace des Contrebandiers",
+"depart": "Sainte-Rose, route forestière de Duportail, au niveau des panneaux d'information.",
+"duree_h": 3.5,
+"km": 5.6,
+"denivele": 385,
+"alt_max": 532,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Patrimoine culturel et bâti"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parkings non surveillés.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/4513/the-smugglers-trail.pdf",
+"dep": [
+16.25085,
+-61.70585,
+223
+],
+"top": [
+16.23878,
+-61.7303,
+532
+],
+"far": [
+16.23309,
+-61.74421,
+258
+]
+},
+{
+"id": 21389,
+"nom": "Trace des Crêtes par Bon Air",
+"depart": "lieu dit \"Bon Air\" à Bouillante",
+"duree_h": 1.5,
+"km": 2.3,
+"denivele": 537,
+"alt_max": 921,
+"difficulte": "Facile",
+"type_parcours": "Aller simple",
+"themes": [
+"Géologie"
+],
+"impraticable": false,
+"conseil": "Prendre votre temps pour monter. Doucement mais surement est un bon adage. Seul le dénivelé peut fatiguer les moins performants physiquement. Par temps de pluie, la trace peut être glissante. NB : attention, parking non surveillé.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/21389/crest-trail-via-bon-air.pdf",
+"dep": [
+16.1378,
+-61.75137,
+392
+],
+"top": [
+16.12719,
+-61.73537,
+921
+],
+"far": [
+16.12719,
+-61.73537,
+917
+]
+},
+{
+"id": 5967,
+"nom": "Trace des Falaises (BNGT 3)",
+"depart": "Anse-Bertrand, plage de la Porte d'Enfer",
+"duree_h": 5.0,
+"km": 11.7,
+"denivele": 168,
+"alt_max": 63,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Géologie",
+"Boucle du nord Grande-Terre",
+"La Route de l'Esclave"
+],
+"impraticable": false,
+"conseil": "Ne pas s'approcher du bord des falaises ni du trou du Souffleur : risques d'effondrement. NB : attention, beaucoup d'algues sargasses en général dans le lagon de la Porte d'Enfer. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels.…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/5967/trace-des-falaises-3d-stage.pdf",
+"dep": [
+16.48607,
+-61.44208,
+3
+],
+"top": [
+16.46745,
+-61.41069,
+63
+],
+"far": [
+16.44489,
+-61.40397,
+35
+]
+},
+{
+"id": 11334,
+"nom": "Trace des Galbas",
+"depart": "Au bout de la Route Forestière de la Muraille, Sainte-Rose.",
+"duree_h": 2.0,
+"km": 3.4,
+"denivele": 209,
+"alt_max": 447,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Sentier de découverte"
+],
+"impraticable": false,
+"conseil": "Sentier glissant et très boueux par temps de pluie. Ne pas entamer cette randonnée après 15h, la nuit tombe très vite en sous bois. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/11334/galbas-trail.pdf",
+"dep": [
+16.27681,
+-61.71683,
+275
+],
+"top": [
+16.28055,
+-61.72633,
+447
+],
+"far": [
+16.28064,
+-61.7265,
+447
+]
+},
+{
+"id": 10468,
+"nom": "Trace des Poteaux",
+"depart": "Terminus de la route de Moscou (accès depuis Gourbeyre, plateau Palmiste)",
+"duree_h": 1.5,
+"km": 1.9,
+"denivele": 457,
+"alt_max": 1131,
+"difficulte": "Difficile",
+"type_parcours": "Aller simple",
+"themes": [
+"Géologie"
+],
+"impraticable": false,
+"conseil": "Nouveau tracé depuis avril 2021 partant du terminus de la route de Moscou. Merci de suivre le balisage. --- En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10468/trail-of-poles.pdf",
+"dep": [
+16.0193,
+-61.65058,
+680
+],
+"top": [
+16.03273,
+-61.65498,
+1131
+],
+"far": [
+16.03273,
+-61.65498,
+1131
+]
+},
+{
+"id": 1317,
+"nom": "Trace des Ruisseaux",
+"depart": "Maison de la Forêt, Petit-Bourg",
+"duree_h": 2.0,
+"km": 2.8,
+"denivele": 82,
+"alt_max": 330,
+"difficulte": "Facile",
+"type_parcours": "Boucle",
+"themes": [
+"Zone de détente",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "08/2026 : travaux réalisés sur la trace des ruisseaux (rénovation et construction d'infrastructures bois). --- Etre vigilant dans les déplacements/traversées sur la route RD23 : important trafic routier. Le site ne dispose pas de poubelles : merci d'avoir un comportement citoyen et de rapporter vos déchets avec vous.…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1317/stream-trail.pdf",
+"dep": [
+16.17498,
+-61.69501,
+254
+],
+"top": [
+16.17611,
+-61.70373,
+330
+],
+"far": [
+16.1746,
+-61.70539,
+288
+]
+},
+{
+"id": 10311,
+"nom": "Trace des falaises de Marie-Galante",
+"depart": "Lieu-dit Borée, à 7Km au nord de Capesterre de Marie-Galante par la D201.",
+"duree_h": 4.0,
+"km": 9.9,
+"denivele": 214,
+"alt_max": 193,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Paysage agricole",
+"Littoral et falaise"
+],
+"impraticable": false,
+"conseil": "Terrain glissant et boueux par temps de pluie. Circuit linéaire : prévoir un second véhicule à la chapelle Sainte-Thérèse (arrivée).",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10311/marie-galante-cliff-trace.pdf",
+"dep": [
+15.95252,
+-61.22584,
+191
+],
+"top": [
+15.95363,
+-61.22179,
+193
+],
+"far": [
+15.99108,
+-61.24842,
+49
+]
+},
+{
+"id": 16985,
+"nom": "Trace du Petit Malendure",
+"depart": "30 m. après le pont de la rivière Colas en direction de Malendure, Bouillante.",
+"duree_h": 2.0,
+"km": 2.8,
+"denivele": 185,
+"alt_max": 110,
+"difficulte": "Moyen",
+"type_parcours": "Aller simple",
+"themes": [
+"Littoral et falaise",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "NB : circuit linéaire, prévoir avant de partir de déposer un véhicule à l'arrivée pour le retour. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/16985/trace-du-petit-malendure.pdf",
+"dep": [
+16.18672,
+-61.77994,
+54
+],
+"top": [
+16.18299,
+-61.78304,
+110
+],
+"far": [
+16.17414,
+-61.78281,
+12
+]
+},
+{
+"id": 1205,
+"nom": "Trois Crêtes par la Vallée de Beaugendre",
+"depart": "Vallée de Beaugendre, Grand Camp, Vieux-Habitants",
+"duree_h": 5.0,
+"km": 3.3,
+"denivele": 0,
+"alt_max": 911,
+"difficulte": "Moyen",
+"type_parcours": "Aller-retour",
+"themes": [
+"Paysage agricole",
+"Refuge"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parking non surveillé. Route d'accès assez abimée ! ...",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/1205/trois-cretes-from-valley-of-beaugendre.pdf",
+"dep": [
+16.10443,
+-61.7312,
+390
+],
+"top": [
+16.11678,
+-61.71129,
+911
+],
+"far": [
+16.11697,
+-61.71112,
+910
+]
+},
+{
+"id": 2407,
+"nom": "Trois Crêtes par la Vallée de la Grande Rivière",
+"depart": "Vallée de la Grande Rivière, Vieux-Habitants",
+"duree_h": 5.5,
+"km": 6.7,
+"denivele": 0,
+"alt_max": 911,
+"difficulte": "Moyen",
+"type_parcours": "Aller-retour",
+"themes": [
+"Paysage agricole",
+"Refuge",
+"Rivière et cascade"
+],
+"impraticable": false,
+"conseil": "Non praticable et dégats suite à la tempête Fiona 17.09.2022. Site partiellement dangereux. Zone d'éboulement dans la montée entre la Grande Rivière et la Crête Corossol. Ne pas emprunter cette trace jusqu'à la réhabilitation. --- Attention, traversées de rivière . L'itinéraire peut être dangereux en cas de pluie. Ne…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/2407/trois-cretes-from-valley-of-grande-riviere.pdf",
+"dep": [
+16.07185,
+-61.72948,
+196
+],
+"top": [
+16.11678,
+-61.71129,
+911
+],
+"far": [
+16.11697,
+-61.71112,
+910
+]
+},
+{
+"id": 23221,
+"nom": "Visite Ilet du Gosier",
+"depart": "Ponton Ilet Gosier",
+"duree_h": 0.5,
+"km": 0.8,
+"denivele": 0,
+"alt_max": 0,
+"difficulte": "Très facile",
+"type_parcours": "Boucle",
+"themes": [
+"Patrimoine culturel et bâti",
+"Sentier de découverte",
+"Zone de détente"
+],
+"impraticable": false,
+"conseil": "Pensez aux navettes bateaux faisant la jonction aller/retour entre le bourg et l'ilet ; elles sont d'une fréquence de 30min, pour un montant de 5€ par personne (gratuit pour les moins de 4 ans).",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/23221/visit-to-ilet-du-gosier.pdf",
+"dep": [
+16.20008,
+-61.49174,
+0
+],
+"top": [
+16.20008,
+-61.49174,
+0
+],
+"far": [
+16.19868,
+-61.49033,
+0
+]
+},
+{
+"id": 91673,
+"nom": "balade \"Mémoires de cases\"",
+"depart": "point de vue de 'morne bourg'",
+"duree_h": 0.75,
+"km": 1.0,
+"denivele": 3,
+"alt_max": 22,
+"difficulte": "Très facile",
+"type_parcours": "Aller simple",
+"themes": [
+"Patrimoine culturel et bâti"
+],
+"impraticable": false,
+"conseil": "Circuit linéaire, prévoir avant de partir de déposer un véhicule à l'arrivée pour le retour (sinon, prévoir un retour à pieds). Attention : parkings non surveillés.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/91673/balade-memoires-de-cases.pdf",
+"dep": [
+16.18891,
+-61.59038,
+22
+],
+"top": [
+16.18891,
+-61.59038,
+22
+],
+"far": [
+16.19389,
+-61.59058,
+1
+]
+},
+{
+"id": 17235,
+"nom": "sentier d'interprétation du Houëlmont",
+"depart": "Observatoire Volcanologique, Houëlmont, Gourbeyre.",
+"duree_h": 2.0,
+"km": 1.0,
+"denivele": 62,
+"alt_max": 422,
+"difficulte": "Très facile",
+"type_parcours": "Boucle",
+"themes": [
+"Sentier de découverte"
+],
+"impraticable": false,
+"conseil": "N'oubliez pas de bonnes chaussures de marche, un bâton de marche pour ceux qui ont besoin d'aide pour l'équilibre et dans les montées, votre téléphone portable chargé et de l'eau. En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels.…",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/17235/houelmont-educational-trail.pdf",
+"dep": [
+15.98035,
+-61.70375,
+412
+],
+"top": [
+15.98126,
+-61.70378,
+422
+],
+"far": [
+15.98264,
+-61.70383,
+407
+]
+},
+{
+"id": 11251,
+"nom": "sentier de Pouzzole",
+"depart": "Pouzzole, Port-Louis.",
+"duree_h": 0.5,
+"km": 0.8,
+"denivele": 11,
+"alt_max": 15,
+"difficulte": "Très facile",
+"type_parcours": "Boucle",
+"themes": [
+"Sentier de découverte"
+],
+"impraticable": false,
+"conseil": "En milieu naturel, la prudence et la vigilance doivent être multipliées, d'autant que la Guadeloupe est soumise à des risques naturels. Adopter un comportement responsable est indispensable pour que la randonnée reste un plaisir ! Attention : parking non surveillé.",
+"pdf": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/11251/pouzzole-trail.pdf",
+"dep": [
+16.4253,
+-61.51685,
+8
+],
+"top": [
+16.42622,
+-61.51623,
+15
+],
+"far": [
+16.42804,
+-61.51804,
+5
+]
+}
+]
