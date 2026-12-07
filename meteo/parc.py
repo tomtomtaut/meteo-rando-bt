@@ -198,7 +198,9 @@ def merge(own: list[dict], treks: list[dict], stations: dict) -> tuple[list[dict
         tt = _tokens(t["nom"])
         tp = [t["dep"][:2], t["far"][:2], t["top"][:2]]
         for s in own:
-            if s.get("zone", "gp") != "gp":
+            # Les sentiers du Parc ne s'apparient qu'à des activités à pied : un spot de surf ou de kayak
+            # au même endroit n'est pas le même itinéraire (sa fermeture ne doit pas fermer le spot)
+            if s.get("zone", "gp") != "gp" or s["type"] == "mer":
                 continue
             st = _tokens(s["nom"])
             if not tt or not st:

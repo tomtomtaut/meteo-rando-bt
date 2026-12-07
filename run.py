@@ -163,7 +163,8 @@ def main():
         # la fin des paquets, c'est le moins utile qui manque)
         order = sorted(range(n), key=lambda i: (i >= n_spots, zone_of(pts.coords[i][0]) == "dm"))
         ec = ecmwf.fetch(pts.coords, pts.alts, order=order)
-        ens = ecmwf.fetch_ensemble(pts.coords[:n_spots])  # ensemble sur les activités seulement (volume)
+        ens = ecmwf.fetch_ensemble(pts.coords[:n_spots],  # ensemble sur les activités seulement (volume)
+                                   hist / "calibration" / "ens_cases.json" if hist else None)
         if cache_dir:
             ec_saved = cache_ec.save(cache_dir, sig, ec, ens, now, found[0] if found else None)
         if ec is None and c_ec is not None and c_meta.get("sig") == sig \

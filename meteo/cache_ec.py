@@ -1,7 +1,7 @@
 """Copie des données ECMWF (Open-Meteo) entre deux rapports, pour tenir dans le quota gratuit.
 
 AROME change à chaque rapport (4 runs par jour). ECMWF ne sert qu'au-delà d'AROME (fin de J+1, J+2, J+3)
-et un rapport complet coûte environ 3 000 « appels » Open-Meteo (quota gratuit : 10 000 par jour).
+et un rapport complet coûte environ 2 000 « appels » Open-Meteo (quota gratuit : 10 000 par jour).
 On ne recharge donc ECMWF et son ensemble que 2 fois par jour, avec les runs AROME de 6h et 18h UTC
 (publiés vers 9h30 et 21h30 heure de Guadeloupe : les runs ECMWF de 0h et 12h UTC sont alors en ligne).
 Les deux autres rapports reprennent la copie précédente (gardée dans le cache de GitHub Actions, pas dans le dépôt).

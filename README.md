@@ -24,7 +24,7 @@ en bas de la page.
 - `meteo/parc.py` : itinéraires officiels du Parc national (API Geotrek), fusionnés avec `spots.json` (les tiens gardent tes réglages, les autres sont ajoutés avec des points pris sur la trace) ; copie gardée dans `history/parc.json` si l'API ne répond pas.
 - `meteo/relief.py` : corrige la pluie ECMWF au-delà d'AROME (jours « tendance ») avec le rapport AROME ÷ ECMWF appris sur les heures communes ; historique dans `history/calibration/relief.json`.
 - `garde.py` : lancé chaque heure par GitHub ; ne déclenche le calcul que si un nouveau run AROME est en ligne (ou si le rapport a plus de 12 h). Lit `etat.json` sur le site publié.
-- `meteo/cache_ec.py` : ECMWF et son ensemble ne sont rechargés que 2 fois par jour (quota gratuit Open-Meteo : 10 000 appels par jour, ~3 000 par rapport complet) ; entre-temps, copie gardée dans le cache de GitHub Actions.
+- `meteo/cache_ec.py` : ECMWF et son ensemble ne sont rechargés que 2 fois par jour (quota gratuit Open-Meteo : 10 000 appels par jour, ~2 000 par rapport complet, ensemble demandé une fois par case de 25 km) ; entre-temps, copie gardée dans le cache de GitHub Actions.
 - `meteo/app.py` : l'app (une seule page). `meteo/avis.py` : l'avis du jour. `meteo/apprendre.py` : le contenu de « Comprendre ». `static/` : icônes.
 - `history/` : les scores de chaque rapport (compressés `.json.gz` depuis la v23), pour comparer avec ce qu'on a vécu sur le terrain ; `history/calibration/delais.json` : délai entre la publication d'AROME et le rapport.
 

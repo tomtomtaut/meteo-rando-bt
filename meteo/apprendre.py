@@ -378,7 +378,7 @@ def content() -> tuple[list, str]:
       7h30 après : vers <b>3h30, 9h30, 15h30 et 21h30</b> (heure de Guadeloupe). Chaque heure, l'outil regarde si un
       nouveau run est en ligne ; si oui, il calcule le rapport (quelques minutes), sinon il ne fait rien. Entre deux
       runs, la prévision ne change pas : mettre à jour plus souvent n'apporterait rien. ECMWF n'est rechargé que
-      2 fois par jour (vers 9h30 et 21h30) : un rapport complet coûte environ 3 000 « appels » Open-Meteo, et le quota
+      2 fois par jour (vers 9h30 et 21h30) : un rapport complet coûte environ 2 000 « appels » Open-Meteo, et le quota
       gratuit est de 10 000 par jour <span class="b outil">règle de l'outil</span>. En haut de l'app, touche l'heure
       du rapport pour voir de quel run il vient et avec quel délai il a été calculé. GitHub peut lancer la
       vérification en retard : si l'écart dépasse souvent une heure, c'est lui.</p>

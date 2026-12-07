@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import time
 from datetime import datetime, timezone
@@ -202,7 +203,7 @@ ENS_API = "https://ensemble-api.open-meteo.com/v1/ensemble"
 ENS_MODELS = ("ecmwf_ifs025", "ecmwf_ifs04")
 
 
-def _ens_chunk(points: list[tuple[float, float]]) -> dict | None:
+def _ens_chunk(points: list[tuple[float, float]], models=ENS_MODELS, extra: dict | None = None) -> dict | None:
     params = {
         "latitude": ",".join(f"{la:.4f}" for la, _ in points),
         "longitude": ",".join(f"{lo:.4f}" for _, lo in points),
@@ -210,8 +211,9 @@ def _ens_chunk(points: list[tuple[float, float]]) -> dict | None:
         "timezone": "GMT",
         "past_days": 1,
         "forecast_days": 7,
+        **(extra or {}),
     }
-    for model in ENS_MODELS:
+    for model in models:
         data = None
         for attempt in (1, 2):
             _throttle(_weight(len(points), ENS_MEMBERS, 8))
@@ -251,19 +253,96 @@ def _ens_chunk(points: list[tuple[float, float]]) -> dict | None:
                     if 0 <= i - k < len(times):
                         out[i - k] = arr[i] / 3
             arr = out
-        return {"times": times, "model": model, "precip_ens": arr, "n_members": len(members)}
+        # Case de la grille du modèle réellement utilisée pour chaque point (renvoyée par Open-Meteo)
+        cells = [(d.get("latitude"), d.get("longitude")) for d in data]
+        return {"times": times, "model": model, "precip_ens": arr, "n_members": len(members), "cells": cells}
     return None
 
 
-def fetch_ensemble(points: list[tuple[float, float]]) -> dict | None:
+# Regroupement par case : l'ensemble ECMWF a des cases de 25 km ; des centaines d'activités tombent dans
+# quelques dizaines de cases. On retient la case que choisit Open-Meteo pour chaque point (réglage par défaut :
+# case sur terre d'altitude proche), puis on ne demande chaque case qu'une fois : mêmes valeurs, ~20 fois
+# moins d'appels. La correspondance est refaite une fois par mois, ou dès qu'un point est nouveau.
+CELLS_MAX_AGE_DAYS = 30
+CELL_TOL = 0.02   # degrés : la case renvoyée doit être celle demandée
+
+
+def _ckey(c) -> str:
+    return f"{c[0]:.4f},{c[1]:.4f}"
+
+
+def _load_cells(path) -> dict:
+    try:
+        d = json.loads(path.read_text(encoding="utf-8")) if path and path.exists() else {}
+    except (OSError, ValueError):
+        return {}
+    try:
+        if (datetime.now(timezone.utc) - datetime.fromisoformat(d.get("maj", ""))).days > CELLS_MAX_AGE_DAYS:
+            return {}
+    except ValueError:
+        return {}
+    return d
+
+
+def _by_cell(points, mapping: dict) -> dict | None:
+    """Ensemble demandé une fois par case ; None si une case ne revient pas telle quelle."""
+    model = ENS_MODELS[0]
+    cells = sorted({tuple(mapping[_ckey(p)]) for p in points})
+    out_parts = []
+    for i in range(0, len(cells), CHUNK):
+        ch = cells[i:i + CHUNK]
+        p = _ens_chunk(ch, models=(model,), extra={"cell_selection": "nearest"})
+        if p is None:
+            return None
+        for want, got in zip(ch, p["cells"]):
+            if got[0] is None or abs(got[0] - want[0]) > CELL_TOL or abs(got[1] - want[1]) > CELL_TOL:
+                log.warning("Ensemble par case : case %s renvoyée pour %s, retour au point par point", got, want)
+                return None
+        out_parts.append(p)
+    times, m = out_parts[0]["times"], out_parts[0]["n_members"]
+    if any(p["times"] != times or p["n_members"] != m for p in out_parts):
+        return None
+    arr_c = np.concatenate([p["precip_ens"] for p in out_parts], axis=1)
+    idx = {c: j for j, c in enumerate(cells)}
+    arr = arr_c[:, [idx[tuple(mapping[_ckey(p)])] for p in points], :]
+    log.info("Ensemble %s : %d points regroupés en %d cases (~%.0f appels au lieu de ~%.0f)", model, len(points),
+             len(cells), _weight(len(cells), ENS_MEMBERS, 8), _weight(len(points), ENS_MEMBERS, 8))
+    return {"times": times, "model": model, "precip_ens": arr, "n_members": m, "cases": len(cells)}
+
+
+def fetch_ensemble(points: list[tuple[float, float]], cells_path=None) -> dict | None:
     """Ensemble ECMWF (51 scénarios) : pluie, pour des probabilités au-delà d'AROME.
 
-    Par paquets de 100 points, au rythme permis par Open-Meteo ; un paquet refusé laisse ses points
-    sans scénarios (ils retombent sur ECMWF seul). Renvoie {"times", "model", "precip_ens": (T, P, M)} ou None."""
+    Une fois par case de la grille si la correspondance point → case est connue (cells_path), sinon par paquets
+    de 100 points, au rythme permis par Open-Meteo ; un paquet refusé laisse ses points sans scénarios
+    (ils retombent sur ECMWF seul). Renvoie {"times", "model", "precip_ens": (T, P, M)} ou None."""
+    store = _load_cells(cells_path)
+    mapping = store.get(ENS_MODELS[0], {})
+    if points and all(_ckey(p) in mapping for p in points):
+        res = _by_cell(points, mapping)
+        if res is not None:
+            return res
+        mapping = {}
+    res = _ens_points(points, mapping)
+    if cells_path and mapping:
+        cells_path.parent.mkdir(parents=True, exist_ok=True)
+        cells_path.write_text(json.dumps({"maj": datetime.now(timezone.utc).isoformat(), ENS_MODELS[0]: mapping},
+                                         ensure_ascii=False), encoding="utf-8")
+    return res
+
+
+def _ens_points(points: list[tuple[float, float]], mapping: dict) -> dict | None:
+    """Point par point (par paquets de 100) ; complète `mapping` avec la case utilisée pour chaque point."""
     parts = [(i, _ens_chunk(points[i:i + CHUNK])) for i in range(0, len(points), CHUNK)]
     ok = [(i, p) for i, p in parts if p is not None]
     if not ok:
         return None
+    for i, p in ok:
+        if p["model"] != ENS_MODELS[0]:
+            continue
+        for pt, c in zip(points[i:i + CHUNK], p["cells"]):
+            if c[0] is not None and c[1] is not None:
+                mapping[_ckey(pt)] = [round(float(c[0]), 4), round(float(c[1]), 4)]
     ref = max(ok, key=lambda x: x[1]["n_members"])[1]
     times, m = ref["times"], ref["n_members"]
     arr = np.full((len(times), len(points), m), np.nan)
