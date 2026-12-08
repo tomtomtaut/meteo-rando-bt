@@ -7,5 +7,14 @@
 "ecmwf_frais": true,
 "appels_open_meteo": 4064,
 "declencheur": "workflow_dispatch"
+},
+{
+"genere_utc": "2026-12-08T03:13:51.775587+00:00",
+"arome_run": "2026-12-07T00:00:00+00:00",
+"arome_publie": "2026-12-07T07:30:00+00:00",
+"ecart_min": 1184,
+"ecmwf_frais": true,
+"appels_open_meteo": 4253,
+"declencheur": "schedule"
 }
 ]
