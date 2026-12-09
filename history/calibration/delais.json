@@ -34,5 +34,14 @@
 "ecmwf_frais": true,
 "appels_open_meteo": 4133,
 "declencheur": "schedule"
+},
+{
+"genere_utc": "2026-12-09T13:44:05.633535+00:00",
+"arome_run": "2026-12-09T06:00:00+00:00",
+"arome_publie": "2026-12-09T13:30:00+00:00",
+"ecart_min": 14,
+"ecmwf_frais": true,
+"appels_open_meteo": 3623,
+"declencheur": "schedule"
 }
 ]
