@@ -457,5 +457,14 @@
 "ecmwf_frais": true,
 "appels_open_meteo": 2262,
 "declencheur": "schedule"
+},
+{
+"genere_utc": "2026-12-26T20:30:44.915425+00:00",
+"arome_run": "2026-12-26T12:00:00+00:00",
+"arome_publie": "2026-12-26T19:30:00+00:00",
+"ecart_min": 61,
+"ecmwf_frais": false,
+"appels_open_meteo": 267,
+"declencheur": "schedule"
 }
 ]
